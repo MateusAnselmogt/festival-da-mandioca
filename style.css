@@ -368,6 +368,7 @@ a { color: inherit; text-decoration: none; }
   font-weight: 800;
   font-size: clamp(1.6rem, 4vw, 2.6rem);
   text-transform: uppercase;
+  text-align: center;
   color: var(--cor-destaque);
 }
 
@@ -522,4 +523,15 @@ a { color: inherit; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero__scroll { animation: none; }
+}
+
+/* Foto do organizador: nunca passa do tamanho do cartão */
+.member img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: var(--formato-foto-equipe);
+  object-fit: cover;
+  border-radius: 12px;
 }

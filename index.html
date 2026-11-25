@@ -7,9 +7,11 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tema.css">
+  <link rel="stylesheet" href="timeline.css">
 </head>
 <body>
 
@@ -26,7 +28,7 @@
       <a class="pill" href="#historia">Origem</a>
       <a class="pill" href="#linha-do-tempo">Linha do Tempo</a>
       
-      <a class="pill" href="#feira">Feira</a>
+      <a class="pill" href="#galeria">Feira</a>
 
       <a class="pill" href="#quem-somos">Sobre</a>
     </nav>
@@ -57,7 +59,7 @@
         <img class="hero__cutout" src="img/recorte.png" alt="">
         -->
 
-        <h1 class="hero__title">Festival da Mandioca</h1>
+        <h1 class="hero__title">Festival da <em>Mandioca</em></h1>
         <p class="hero__text">
           Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
           tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
@@ -106,55 +108,76 @@
     <!-- ===================== LINHA DO TEMPO ===================== -->
     <!-- Cada <li class="timeline__item"> é um marco da história.
          Para adicionar um: copie um bloco inteiro. Para tirar: apague o bloco.
-         O lado (esquerda/direita) alterna sozinho no computador.
-         Foto: troque o <div class="placeholder"> por <img src="img/marco1.jpg" alt="..."> -->
+         O caminho e a luz são desenhados pelo timeline.js, não precisa mexer.
+         Foto: troque o <div class="placeholder"> por <img src="img/marco1.jpg" alt="...">
+         Sem foto: apague a <div class="timeline__photo">. -->
     <section class="section section--deep" id="linha-do-tempo">
       <div class="section__inner">
         <h2 class="section__title">Linha do Tempo</h2>
         <p class="section__text">
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aqui entra uma
-          breve introdução sobre a trajetória do festival.
+          Role a página e acompanhe o caminho do festival, do começo até hoje.
         </p>
 
-        <ol class="timeline">
+        <div class="timeline" data-timeline>
 
-          <li class="timeline__item">
-            <span class="timeline__year">0000</span>
-            <div class="timeline__card">
-              <div class="timeline__photo"><div class="placeholder">Foto</div></div>
-              <h3 class="timeline__heading">Título do marco</h3>
-              <p class="timeline__text">Descrição curta do que aconteceu nesse período.</p>
-            </div>
-          </li>
+          <!-- Caminho e luz: o timeline.js desenha e movimenta (não mexa) -->
+          <svg class="timeline__path" aria-hidden="true">
+            <path class="timeline__track"></path>
+            <path class="timeline__trail"></path>
+          </svg>
+          <span class="timeline__orb" aria-hidden="true"></span>
 
-          <li class="timeline__item">
-            <span class="timeline__year">0000</span>
-            <div class="timeline__card">
-              <div class="timeline__photo"><div class="placeholder">Foto</div></div>
-              <h3 class="timeline__heading">Título do marco</h3>
-              <p class="timeline__text">Descrição curta do que aconteceu nesse período.</p>
-            </div>
-          </li>
+          <ol class="timeline__list">
 
-          <li class="timeline__item">
-            <span class="timeline__year">0000</span>
-            <div class="timeline__card">
-              <div class="timeline__photo"><div class="placeholder">Foto</div></div>
-              <h3 class="timeline__heading">Título do marco</h3>
-              <p class="timeline__text">Descrição curta do que aconteceu nesse período.</p>
-            </div>
-          </li>
+            <!-- MARCO 1 -->
+            <li class="timeline__item">
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <article class="timeline__card">
+                <div class="timeline__photo"><div class="placeholder">Foto</div></div>
+                <div class="timeline__body">
+                  <h3 class="timeline__heading">A Origem — Seu Walmir</h3>
+                  <p class="timeline__text">Idealização comunitária na feira livre de Lagarto valorizando a agricultura da mandioca.</p>
+                </div>
+              </article>
+            </li>
 
-          <li class="timeline__item">
-            <span class="timeline__year">0000</span>
-            <div class="timeline__card">
-              <div class="timeline__photo"><div class="placeholder">Foto</div></div>
-              <h3 class="timeline__heading">Título do marco</h3>
-              <p class="timeline__text">Descrição curta do que aconteceu nesse período.</p>
-            </div>
-          </li>
+            <!-- MARCO 2 -->
+            <li class="timeline__item">
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <article class="timeline__card">
+                <div class="timeline__photo"><div class="placeholder">Foto</div></div>
+                <div class="timeline__body">
+                  <h3 class="timeline__heading">Organização na Feira</h3>
+                  <p class="timeline__text">Integração direta com os feirantes e a culinária tradicional da região.</p>
+                </div>
+              </article>
+            </li>
 
-        </ol>
+            <!-- MARCO 3 (sem foto, com etiqueta de pausa) -->
+            <li class="timeline__item timeline__item--pausa">
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <article class="timeline__card">
+                <div class="timeline__body">
+                  <span class="timeline__tag">Pausas</span>
+                  <h3 class="timeline__heading">Pausas Históricas</h3>
+                  <p class="timeline__text">Anos sem realização devido às reformas do mercado municipal e à pandemia.</p>
+                </div>
+              </article>
+            </li>
+
+            <!-- MARCO 4 (sem foto) -->
+            <li class="timeline__item">
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <article class="timeline__card">
+                <div class="timeline__body">
+                  <h3 class="timeline__heading">Expansão e Descaracterização</h3>
+                  <p class="timeline__text">Crescimento como megaevento comercial, afastando-se da essência cultural original.</p>
+                </div>
+              </article>
+            </li>
+
+          </ol>
+        </div>
       </div>
     </section>
 
@@ -221,7 +244,7 @@
         <div class="team">
 
           <article class="member">
-            <div class="member__photo"><div class="placeholder">Foto</div></div>
+           <img src="img/JimmyIT1.jpeg" alt="Foto de Jimmy IT">
             <h4 class="member__name">Nome do organizador</h4>
             <p class="member__role">Função</p>
             <p class="member__bio">Descrição curta sobre a pessoa e o que ela fez no evento.</p>
@@ -254,5 +277,6 @@
   </main>
 
   <script src="script.js"></script>
+  <script src="timeline.js"></script>
 </body>
 </html>

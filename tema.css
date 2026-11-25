@@ -1,0 +1,108 @@
+/* =========================================================
+   TEMA — visual mais cinematográfico (verde-floresta + creme)
+   Este arquivo vem DEPOIS do style.css e sobrescreve as cores e
+   fontes. Para voltar ao visual antigo, é só tirar o <link> dele
+   no index.html.
+   ========================================================= */
+:root {
+  /* Paleta: troque aqui para testar outras cores */
+  --cor-destaque: #b9d4a6;          /* verde-sálvia: títulos, botões, caminho */
+  --cor-destaque-escura: #9cbb88;
+  --cor-sobre-destaque: #0b110d;    /* texto sobre fundo verde-sálvia */
+  --cor-texto: #f4efe3;             /* creme (cor da mandioca) */
+  --cor-fundo: #0e1510;
+  --cor-fundo-alt: #131c16;
+  --cor-fundo-escuro: #090e0b;
+  --cor-pill: rgba(185, 212, 166, 0.14);
+  --cor-borda: rgba(185, 212, 166, 0.45);
+
+  /* Escurecimento sobre a foto/vídeo */
+  --overlay-rgb: 8, 13, 10;
+  --overlay-topo: 0.55;
+  --overlay-base: 0.9;
+
+  /* Fonte dos títulos: serifada, mais elegante */
+  --fonte-titulo: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+
+/* Fundo de segurança do hero (se a imagem não carregar) */
+.hero__media { background: linear-gradient(135deg, #0b1410, #1d3324 55%, #3c5a3f); }
+
+/* Barra do topo ao rolar */
+.topbar.is-scrolled { border-bottom-color: rgba(185, 212, 166, 0.2); }
+
+/* ---------- Títulos ---------- */
+.hero__title {
+  font-weight: 600;
+  font-size: clamp(3rem, 9vw, 7rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--cor-texto);
+  text-shadow: 0 6px 40px rgba(0, 0, 0, 0.55);
+}
+.hero__title em {                 /* palavra em destaque, ex.: <em>Mandioca</em> */
+  font-style: normal;
+  color: var(--cor-destaque);
+}
+
+.section__title {
+  font-weight: 600;
+  font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+.team__title {
+  font-weight: 600;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  text-transform: none;
+}
+
+/* ---------- Hero alinhado à esquerda ---------- */
+.hero {
+  justify-content: flex-start;
+  text-align: left;
+  padding-left: clamp(24px, 8vw, 140px);
+}
+.hero__content {
+  align-items: flex-start;
+  max-width: 640px;
+}
+.hero__text {
+  max-width: 520px;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+.hero__actions { justify-content: flex-start; }
+
+/* Escurece mais o lado do texto, como no site de referência */
+.hero__overlay {
+  background:
+    linear-gradient(90deg,
+      rgba(var(--overlay-rgb), 0.8) 0%,
+      rgba(var(--overlay-rgb), 0.4) 55%,
+      rgba(var(--overlay-rgb), 0.2) 100%),
+    linear-gradient(to bottom,
+      rgba(var(--overlay-rgb), 0.5) 0%,
+      transparent 30%,
+      rgba(var(--overlay-rgb), var(--overlay-base)) 100%);
+}
+
+/* ---------- Botões mais delicados ---------- */
+.btn-solid,
+.btn-outline {
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+/* ---------- Fundo extra usado pela Linha do Tempo ---------- */
+.section--deep { background: var(--cor-fundo-escuro); }
+
+/* ---------- Celular ---------- */
+@media (max-width: 480px) {
+  .hero__title { font-size: clamp(2.6rem, 13vw, 3.4rem); }
+  .hero { padding-left: 24px; padding-right: 24px; }
+}

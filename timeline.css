@@ -1,0 +1,231 @@
+/* =========================================================
+   LINHA DO TEMPO COM CAMINHO
+   O caminho (linha + luz) é desenhado pelo timeline.js e acompanha
+   a rolagem. Cada marco acende quando a luz chega nele.
+   ========================================================= */
+
+.timeline {
+  position: relative;
+  margin: 56px 0 0;
+  padding: 0;
+}
+.timeline::before { content: none; }       /* neutraliza a versão antiga, se existir */
+
+/* ---- Caminho (SVG) ---- */
+.timeline__path {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 0;
+}
+.timeline__track,
+.timeline__trail {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.timeline__track {                          /* caminho ainda não percorrido: pontilhado */
+  stroke: rgba(244, 239, 227, 0.28);
+  stroke-width: 2;
+  stroke-dasharray: 1 9;
+}
+.timeline__trail {                          /* parte já percorrida: linha acesa */
+  stroke: var(--cor-destaque);
+  stroke-width: 3;
+  filter: drop-shadow(0 0 6px rgba(185, 212, 166, 0.55));
+}
+
+/* ---- Luz que anda pelo caminho ---- */
+.timeline__orb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #eef8e6 35%, var(--cor-destaque) 75%);
+  box-shadow:
+    0 0 10px 3px rgba(185, 212, 166, 0.9),     /* brilho perto */
+    0 0 28px 10px rgba(185, 212, 166, 0.45),   /* brilho médio */
+    0 0 64px 24px rgba(185, 212, 166, 0.18);   /* halo grande */
+  opacity: 0;                               /* só aparece quando o JS posiciona */
+  will-change: transform;
+}
+/* anel que se expande, dando o efeito de pulsar */
+.timeline__orb::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 1.5px solid var(--cor-destaque);
+  border-radius: 50%;
+  opacity: 0;
+  animation: orb-pulso 2.2s ease-out infinite;
+}
+@keyframes orb-pulso {
+  0%   { transform: scale(0.6); opacity: 0.8; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+.timeline.is-ready .timeline__orb { opacity: 1; }
+.timeline.is-static .timeline__orb { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .timeline__orb::after { animation: none; }
+}
+
+/* ---- Lista de marcos ---- */
+.timeline__list {
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: marco;
+}
+
+.timeline__item {
+  position: relative;
+  width: 50%;
+  margin-left: 0;
+  padding: 0 76px 64px 0;                   /* marcos da esquerda */
+  counter-increment: marco;
+}
+.timeline__item:nth-child(even) {           /* marcos da direita */
+  margin-left: 50%;
+  padding: 0 0 64px 76px;
+}
+.timeline__item:last-child { padding-bottom: 0; }
+
+/* Bolinha de cada marco (o JS faz o caminho passar por ela) */
+.timeline__dot {
+  position: absolute;
+  top: 24px;
+  right: -9px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--cor-fundo-escuro);
+  border: 2px solid rgba(244, 239, 227, 0.35);
+  transition: background 0.4s, border-color 0.4s, box-shadow 0.4s, transform 0.4s;
+}
+.timeline__item:nth-child(even) .timeline__dot { right: auto; left: -9px; }
+
+.timeline__item.is-reached .timeline__dot {
+  background: var(--cor-destaque);
+  border-color: var(--cor-destaque);
+  box-shadow: 0 0 0 6px rgba(185, 212, 166, 0.18), 0 0 18px rgba(185, 212, 166, 0.6);
+  transform: scale(1.1);
+}
+
+/* ---- Cartão do marco ---- */
+.timeline__card {
+  display: grid;
+  grid-template-columns: minmax(0, 38%) 1fr;
+  gap: 20px;
+  align-items: center;
+  padding: 20px;
+  background: rgba(244, 239, 227, 0.04);
+  border: 1px solid rgba(244, 239, 227, 0.12);
+  border-radius: 18px;
+}
+/* sem foto: o texto ocupa o cartão todo */
+.timeline__card:not(:has(.timeline__photo)) { grid-template-columns: 1fr; }
+
+.timeline__photo img,
+.timeline__photo .placeholder {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+  margin: 0;
+}
+
+.timeline__heading {
+  margin: 0 0 8px;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--cor-destaque);
+}
+.timeline__heading::before {                /* numeração automática: 01, 02, 03... */
+  content: counter(marco, decimal-leading-zero);
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--fonte-texto);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: rgba(244, 239, 227, 0.55);
+}
+.timeline__text {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.7;
+  opacity: 0.9;
+}
+
+/* Marco de "pausa": cartão tracejado e etiqueta */
+.timeline__item--pausa .timeline__card {
+  border-style: dashed;
+  border-color: rgba(185, 212, 166, 0.4);
+  background: rgba(185, 212, 166, 0.06);
+}
+.timeline__tag {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 4px 12px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cor-sobre-destaque);
+  background: var(--cor-destaque);
+  border-radius: 999px;
+}
+
+/* ---- Animação: marcos aparecem quando a luz chega ---- */
+.timeline.is-ready .timeline__card {
+  opacity: 0.28;
+  transform: translateY(14px);
+  transition: opacity 0.6s, transform 0.6s, border-color 0.6s;
+}
+.timeline.is-ready .timeline__item.is-reached .timeline__card {
+  opacity: 1;
+  transform: none;
+  border-color: rgba(185, 212, 166, 0.35);
+}
+.timeline.is-static .timeline__card {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- Celular: caminho vai para a esquerda ---- */
+@media (max-width: 720px) {
+  .timeline__item,
+  .timeline__item:nth-child(even) {
+    width: 100%;
+    margin-left: 0;
+    padding: 0 0 40px 52px;
+  }
+  .timeline__item:last-child { padding-bottom: 0; }
+
+  .timeline__dot,
+  .timeline__item:nth-child(even) .timeline__dot {
+    left: 9px;
+    right: auto;
+    top: 22px;
+  }
+  .timeline__card {
+    gap: 16px;
+    padding: 16px;
+    border-radius: 14px;
+  }
+}
+@media (max-width: 420px) {
+  .timeline__card { grid-template-columns: 1fr; }
+}

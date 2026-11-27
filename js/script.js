@@ -92,3 +92,13 @@
   video.addEventListener("pause", atualizar);
   atualizar();
 })();
+
+(function () {
+  const barra = document.querySelector(".topbar");
+  if (!barra) return;
+  function atualizar() {
+    barra.classList.toggle("is-scrolled", window.scrollY > 40);
+  }
+  window.addEventListener("scroll", atualizar, { passive: true });
+  atualizar();
+})();

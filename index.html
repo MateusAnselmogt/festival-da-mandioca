@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="css/tema.css">
   <link rel="stylesheet" href="css/timeline.css">
   <link rel="stylesheet" href="css/historia.css">
+  <link rel="stylesheet" href="css/feira.css">
 </head>
 <body>
 
@@ -227,8 +228,9 @@
           <p class="panel__label"><span>Origem</span></p>
           <h3 class="panel__title">As raízes de uma tradição</h3>
           <p class="panel__text">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt
-            ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+           A primeira edição do Festival da Mandioca foi realizada em 2009, por iniciativa do então prefeito Valmir Monteiro. Inicialmente, o evento acontecia antes do período dos festejos juninos, mas, ao longo dos anos, passou por mudanças em sua organização e localização, sendo atualmente realizado na Praça do Tanque Grande.
+           Desde sua criação, o festival tem como principais objetivos valorizar a cultura local, promover a mandioca e seus diversos derivados, além de fortalecer o comércio e incentivar a economia do município, destacando a importância desse produto para a identidade e a tradição da região.
+
           </p>
           <div class="panel__actions">
             <button class="btn-outline" type="button" data-proximo>Próximo tópico <span aria-hidden="true">›</span></button>
@@ -238,10 +240,12 @@
         <article class="panel" role="tabpanel" id="painel-segregacao" aria-labelledby="aba-segregacao" tabindex="-1">
           <div class="panel__media"><div class="placeholder">Foto</div></div>
           <p class="panel__label"><span>Segregação</span></p>
-          <h3 class="panel__title">O crescimento do festival</h3>
+          <h3 class="panel__title">As paralizações da história</h3>
           <p class="panel__text">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt
-            ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+            A primeira suspensão ocorreu em 2012 na gestão de valmir monteiro, após uma decisão judicial sobre depósito de valores referentes a valores a reforma do matadouro de lagarto. 
+            Durante os anos de 2020 e 2021, houve a suspensão de grandes eventos por causa da pandemia de COVID-19, com o retorno do evento em 2022 após a liberação de grandes eventos.
+            Em 2026, o Tribunal de Conta do Estado de Sergipe, por meio de uma decisão cautelar, suspendeu os contratos e as despesas devido ao custo elevado para a realização do evento. Com a suspensão de contrato que excedesse o valor de 400 mil por atração. Mesmo com a suspensão desses contratos, o evento ocorreu, mas sem grandes atrações e sem grande estímulo da população lagartense em participar do evento.
+
           </p>
           <div class="panel__actions">
             <button class="btn-outline" type="button" data-proximo>Próximo tópico <span aria-hidden="true">›</span></button>
@@ -294,21 +298,71 @@
       </div>
     </section>
 
-    <!-- ===================== GALERIA ===================== -->
-    <!-- Cada <figure class="gallery__item"> é uma foto.
-         Troque o <div class="placeholder"> por <img src="img/foto1.jpg" alt="..."> -->
-    <section class="section section--alt" id="galeria">
+    <!-- ===================== FEIRA (galeria de fotos) ===================== -->
+    <!-- Cada <figure class="feira__slide"> é uma foto do carrossel (e também aparece em "Ver galeria").
+         Para adicionar: copie um bloco inteiro. Para tirar: apague o bloco.
+         Foto: troque <div class="placeholder">Foto</div> por <img src="assets/img/feira1.jpg" alt="descrição">
+         Autoplay: data-autoplay="5000" (ms). Use "0" para desligar a passagem automática. -->
+    <section class="section section--feira" id="galeria">
       <div class="section__inner">
-        <h2 class="section__title">Galeria</h2>
-        <div class="gallery">
-          <figure class="gallery__item"><div class="placeholder">Foto 1</div></figure>
-          <figure class="gallery__item"><div class="placeholder">Foto 2</div></figure>
-          <figure class="gallery__item"><div class="placeholder">Foto 3</div></figure>
-          <figure class="gallery__item"><div class="placeholder">Foto 4</div></figure>
-          <figure class="gallery__item"><div class="placeholder">Foto 5</div></figure>
-          <figure class="gallery__item"><div class="placeholder">Foto 6</div></figure>
+        <div class="feira__head">
+          <h2 class="section__title">Feira</h2>
+          <p class="feira__sub">Uma celebração da nossa cultura, da nossa gente e da mandioca.</p>
+          <div class="feira__divisor" aria-hidden="true">✿</div>
         </div>
       </div>
+
+      <div class="feira" data-feira data-autoplay="5000" role="region" aria-roledescription="carrossel" aria-label="Fotos da feira">
+        <button class="feira__btn feira__btn--prev" type="button" aria-label="Foto anterior"></button>
+        <div class="feira__track" tabindex="0">
+          <figure class="feira__slide">
+            <div class="feira__media"><div class="placeholder">Foto 1</div></div>
+            <figcaption class="feira__legenda"><h3>Delícias da Mandioca</h3><p>Sabores tradicionais que encantam.</p></figcaption>
+          </figure>
+
+          <figure class="feira__slide">
+            <div class="feira__media"><div class="placeholder">Foto 2</div></div>
+            <figcaption class="feira__legenda"><h3>A Feira</h3><p>Tradição, cultura e muita gente reunida.</p></figcaption>
+          </figure>
+
+          <figure class="feira__slide">
+            <div class="feira__media"><div class="placeholder">Foto 3</div></div>
+            <figcaption class="feira__legenda"><h3>Artesanato Local</h3><p>O talento da nossa gente.</p></figcaption>
+          </figure>
+
+          <figure class="feira__slide">
+            <div class="feira__media"><div class="placeholder">Foto 4</div></div>
+            <figcaption class="feira__legenda"><h3>Foto 4</h3><p>Legenda da foto.</p></figcaption>
+          </figure>
+
+          <figure class="feira__slide">
+            <div class="feira__media"><div class="placeholder">Foto 5</div></div>
+            <figcaption class="feira__legenda"><h3>Foto 5</h3><p>Legenda da foto.</p></figcaption>
+          </figure>
+
+          <figure class="feira__slide">
+            <div class="feira__media"><div class="placeholder">Foto 6</div></div>
+            <figcaption class="feira__legenda"><h3>Foto 6</h3><p>Legenda da foto.</p></figcaption>
+          </figure>
+        </div>
+        <button class="feira__btn feira__btn--next" type="button" aria-label="Próxima foto"></button>
+        <div class="feira__dots"></div>
+      </div>
+
+      <div class="section__inner">
+        <div class="feira__cta">
+          <button class="btn-outline" type="button" data-abrir-galeria>Ver galeria <span aria-hidden="true">›</span></button>
+        </div>
+      </div>
+
+      <!-- Janela com todas as fotos (a grade é montada pelo js/feira.js a partir dos slides acima) -->
+      <dialog class="feira-modal" id="modal-galeria" aria-labelledby="galeria-titulo">
+        <div class="feira-modal__bar">
+          <h3 id="galeria-titulo">Galeria de fotos</h3>
+          <button class="feira-modal__close" type="button" aria-label="Fechar galeria">&times;</button>
+        </div>
+        <div class="feira-modal__grid"></div>
+      </dialog>
     </section>
 
     <!-- ===================== QUEM SOMOS ===================== -->
@@ -393,5 +447,6 @@
   <script src="js/script.js"></script>
   <script src="js/timeline.js"></script>
   <script src="js/historia.js"></script>
+  <script src="js/feira.js"></script>
 </body>
 </html>

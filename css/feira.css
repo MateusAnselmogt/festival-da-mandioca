@@ -1,0 +1,189 @@
+/* =========================================================
+   FEIRA — carrossel de fotos + janela "Ver galeria"
+   Carregue DEPOIS de style.css e tema.css.
+   Ajustes rápidos ficam nas variáveis logo abaixo.
+   ========================================================= */
+
+.section--feira {
+  /* --feira-fundo: foto opcional de fundo, ex.: url(../assets/img/fundo-feira.jpg) */
+  --feira-largura-foto: min(540px, 62vw);   /* largura da foto central */
+  --feira-proporcao: 16 / 10;               /* formato de TODAS as fotos (ex.: 16 / 10, 1 / 1) */
+  --feira-enquadramento: center;           /* parte da foto que fica visível (ex.: center top) */
+  --feira-respiro: 18px;                   /* espaço entre as fotos */
+
+  background-color: var(--cor-fundo-alt);
+  background-image:
+    linear-gradient(rgba(var(--overlay-rgb), 0.75), rgba(var(--overlay-rgb), 0.9)),
+    var(--feira-fundo, none);
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.feira__head { text-align: center; margin-bottom: 40px; }
+.feira__sub { max-width: 60ch; margin: 0 auto; font-size: 1.1rem; line-height: 1.7; opacity: 0.9; }
+.feira__divisor {
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  max-width: 520px; margin: 22px auto 0; color: var(--cor-destaque);
+}
+.feira__divisor::before,
+.feira__divisor::after { content: ""; flex: 1; height: 1px; background: var(--cor-borda); }
+
+/* ---------- Carrossel ---------- */
+.feira { position: relative; }
+
+.feira__track {
+  position: relative;
+  display: flex;
+  gap: var(--feira-respiro);
+  padding: 24px calc(50% - var(--feira-largura-foto) / 2);   /* deixa a 1ª e a última poderem ficar no centro */
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.feira__track::-webkit-scrollbar { display: none; }
+
+.feira__slide {
+  position: relative;
+  flex: 0 0 var(--feira-largura-foto);
+  margin: 0;
+  overflow: hidden;
+  scroll-snap-align: center;
+  border: 1px solid var(--cor-borda);
+  border-radius: 18px;
+  background: var(--cor-fundo-escuro);
+  transform: scale(0.88);
+  opacity: 0.55;
+  transition: transform 0.6s ease, opacity 0.6s ease, box-shadow 0.6s ease;
+}
+.feira__slide.is-active {
+  transform: none;
+  opacity: 1;
+  box-shadow: 0 0 0 2px rgba(185, 212, 166, 0.35), 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* a foto preenche a caixa sem esticar, seja qual for o tamanho original */
+.feira__media { position: relative; aspect-ratio: var(--feira-proporcao); }
+.feira__media img,
+.feira__media .placeholder {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+  object-position: var(--feira-enquadramento);
+  border-radius: 0; border: 0;
+}
+
+.feira__legenda {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 48px 22px 18px;
+  background: linear-gradient(transparent, rgba(var(--overlay-rgb), 0.92));
+}
+.feira__legenda h3 { margin: 0 0 2px; font-family: var(--fonte-titulo); font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 600; }
+.feira__legenda p { margin: 0; font-size: 0.95rem; opacity: 0.85; }
+
+/* Setas */
+.feira__btn {
+  position: absolute; top: 50%; z-index: 2;
+  display: grid; place-items: center;
+  width: 52px; height: 52px; padding: 0;
+  color: var(--cor-destaque);
+  background: rgba(var(--overlay-rgb), 0.7);
+  border: 2px solid var(--cor-destaque);
+  border-radius: 50%;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background 0.3s, color 0.3s;
+}
+.feira__btn:hover,
+.feira__btn:focus-visible { color: var(--cor-sobre-destaque); background: var(--cor-destaque); }
+.feira__btn--prev { left: clamp(8px, 2vw, 32px); }
+.feira__btn--next { right: clamp(8px, 2vw, 32px); }
+.feira__btn::before {
+  content: ""; width: 12px; height: 12px;
+  border-top: 3px solid currentColor; border-right: 3px solid currentColor;
+}
+.feira__btn--next::before { transform: translateX(-2px) rotate(45deg); }
+.feira__btn--prev::before { transform: translateX(2px) rotate(-135deg); }
+
+/* Bolinhas (criadas pelo JS) */
+.feira__dots { display: flex; justify-content: center; gap: 12px; margin-top: 18px; }
+.feira__dot {
+  width: 12px; height: 12px; padding: 0;
+  background: none; border: 2px solid var(--cor-destaque); border-radius: 50%;
+  cursor: pointer; transition: background 0.3s, transform 0.3s;
+}
+.feira__dot.is-active { background: var(--cor-destaque); transform: scale(1.2); }
+
+.feira__cta {
+  display: flex; align-items: center; justify-content: center; gap: 24px;
+  margin-top: 34px;
+}
+.feira__cta::before,
+.feira__cta::after { content: ""; flex: 0 1 200px; height: 1px; background: var(--cor-borda); }
+.feira__cta .btn-outline { padding: 14px 32px; font-family: var(--fonte-texto); cursor: pointer; }
+
+/* ---------- Janela "Ver galeria" ---------- */
+body:has(.feira-modal[open]) { overflow: hidden; }
+
+.feira-modal {
+  width: min(1000px, 94vw);
+  max-height: 90vh;
+  padding: 0;
+  color: var(--cor-texto);
+  background: var(--cor-fundo-escuro);
+  border: 1px solid var(--cor-borda);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.feira-modal[open] { display: flex; flex-direction: column; }
+.feira-modal::backdrop { background: rgba(0, 0, 0, 0.75); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+
+.feira-modal__bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(244, 239, 227, 0.12);
+}
+.feira-modal__bar h3 { margin: 0; font-family: var(--fonte-titulo); font-size: 1.5rem; font-weight: 600; }
+.feira-modal__close {
+  display: grid; place-items: center; width: 40px; height: 40px; padding: 0;
+  font-size: 1.6rem; line-height: 1; color: var(--cor-texto);
+  background: none; border: 1px solid var(--cor-borda); border-radius: 50%; cursor: pointer;
+}
+.feira-modal__close:hover,
+.feira-modal__close:focus-visible { color: var(--cor-sobre-destaque); background: var(--cor-destaque); }
+
+.feira-modal__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  gap: 14px;
+  align-content: start;
+  grid-auto-rows: max-content;
+  min-height: 0;
+  padding: 20px;
+  overflow-y: auto;
+}
+.feira-modal__item { position: relative; width: 100%; margin: 0; aspect-ratio: var(--feira-proporcao, 4 / 3); overflow: hidden; border-radius: 12px; }
+.feira-modal__item img,
+.feira-modal__item .placeholder {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  aspect-ratio: auto; object-fit: cover; object-position: var(--feira-enquadramento, center);
+  border-radius: 0;
+}
+.feira-modal__item figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 12px 10px;
+  font-size: 0.9rem; font-weight: 600;
+  background: linear-gradient(transparent, rgba(var(--overlay-rgb), 0.9));
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 720px) {
+  .section--feira { --feira-largura-foto: 80vw; --feira-respiro: 12px; }
+  .feira__btn { width: 42px; height: 42px; }
+  .feira__cta::before, .feira__cta::after { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feira__slide { transition: none; }
+}

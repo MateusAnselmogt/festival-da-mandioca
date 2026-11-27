@@ -1,0 +1,314 @@
+/* =========================================================
+   HISTÓRIA — etapas em círculo (esquerda) + card grande (direita)
+   Carregue DEPOIS de style.css e tema.css.
+   ========================================================= */
+
+.section--historia {
+  /* Fundo opcional com foto: defina em :root  --historia-fundo: url(../assets/img/fundo-historia.jpg);
+     Sem foto, fica só o verde escuro do tema. */
+  background-color: var(--cor-fundo);
+  background-image:
+    linear-gradient(rgba(var(--overlay-rgb), 0.8), rgba(var(--overlay-rgb), 0.93)),
+    var(--historia-fundo, none);
+  background-size: cover;
+  background-position: center;
+}
+
+.history__sub {
+  max-width: 60ch;
+  margin: 0 auto 56px;
+  text-align: center;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  opacity: 0.9;
+}
+
+.history {
+  display: grid;
+  grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+
+/* ---------------------------------------------------------
+   Etapas
+   --------------------------------------------------------- */
+.history__steps {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 84px 1fr 24px;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  padding: 14px 12px 14px 0;
+  font: inherit;
+  color: var(--cor-texto);
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 50px 14px 14px 50px;
+  cursor: pointer;
+  transition: background 0.4s;
+}
+.step:focus-visible { outline: 2px solid var(--cor-destaque); outline-offset: 4px; }
+.step.is-active { background: linear-gradient(90deg, rgba(185, 212, 166, 0.14), transparent 85%); }
+
+/* círculo com a foto (ou o número, enquanto não há foto) */
+.step__thumb {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: rgba(var(--overlay-rgb), 0.75);
+  border: 2px solid rgba(244, 239, 227, 0.35);
+  transition: border-color 0.4s, box-shadow 0.4s, transform 0.4s;
+}
+.step__thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.step__num {
+  font-family: var(--fonte-titulo);
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--cor-destaque);
+}
+.step:hover .step__thumb { border-color: var(--cor-destaque); }
+.step.is-active .step__thumb {
+  border-color: var(--cor-destaque);
+  box-shadow: 0 0 0 5px rgba(185, 212, 166, 0.18), 0 0 28px rgba(185, 212, 166, 0.45);
+  transform: scale(1.08);
+}
+
+/* linha que liga um círculo ao próximo (acende até a etapa atual) */
+.step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 41px;
+  top: 98px;
+  bottom: -14px;
+  width: 2px;
+  background: rgba(244, 239, 227, 0.2);
+  transition: background 0.4s;
+}
+.step.is-done::after,
+.step.is-active::after { background: var(--cor-destaque); }
+
+.step__name {
+  display: block;
+  font-family: var(--fonte-titulo);
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.1;
+  transition: color 0.4s;
+}
+.step__sub { display: block; margin-top: 4px; font-size: 0.95rem; opacity: 0.75; }
+.step.is-active .step__name { color: var(--cor-destaque); }
+
+.step__chev {
+  justify-self: end;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+  opacity: 0.5;
+}
+.step.is-active .step__chev { color: var(--cor-destaque); opacity: 1; }
+
+/* ---------------------------------------------------------
+   Card grande: todos os painéis ficam empilhados no mesmo lugar,
+   então a altura do card não "pula" ao trocar de etapa.
+   --------------------------------------------------------- */
+.history__card {
+  display: grid;
+  padding: clamp(16px, 2.4vw, 28px);
+  background: rgba(var(--overlay-rgb), 0.55);
+  border: 1px solid var(--cor-borda);
+  border-radius: 24px;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.panel {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  outline: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  transition: opacity 0.5s ease, transform 0.5s ease, visibility 0s linear 0.5s;
+}
+.panel.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+/* foto grande: preenche a caixa sem esticar, qualquer que seja o tamanho da imagem */
+.panel__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 6;
+  margin-bottom: 22px;
+  overflow: hidden;
+  border-radius: 16px;
+}
+.panel__media img,
+.panel__media .placeholder {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+  object-position: center;       /* enquadramento, ex.: center top */
+  border-radius: 0;
+}
+
+.panel__label {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 0 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--cor-destaque);
+}
+.panel__label::before,
+.panel__label::after { content: ""; flex: 1; height: 1px; background: var(--cor-borda); }
+
+.panel__title {
+  margin: 0 0 12px;
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+  line-height: 1.1;
+}
+.panel__text {
+  max-width: 60ch;
+  margin: 0 0 24px;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  opacity: 0.92;
+}
+.panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: auto;
+}
+.panel__actions .btn-solid,
+.panel__actions .btn-outline {
+  padding: 12px 28px;
+  font-family: var(--fonte-texto);   /* <button> não herda a fonte sozinho */
+  cursor: pointer;
+}
+
+/* ---------------------------------------------------------
+   Janela do mapa (etapa "Local")
+   --------------------------------------------------------- */
+body:has(.map-modal[open]) { overflow: hidden; }
+
+.map-modal {
+  width: min(900px, 92vw);
+  padding: 0;
+  color: var(--cor-texto);
+  background: var(--cor-fundo-escuro);
+  border: 1px solid var(--cor-borda);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.map-modal::backdrop { background: rgba(0, 0, 0, 0.72); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+
+.map-modal__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(244, 239, 227, 0.12);
+}
+.map-modal__bar h3 { margin: 0; font-family: var(--fonte-titulo); font-size: 1.5rem; font-weight: 600; }
+.map-modal__close {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--cor-texto);
+  background: none;
+  border: 1px solid var(--cor-borda);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.map-modal__close:hover,
+.map-modal__close:focus-visible { color: var(--cor-sobre-destaque); background: var(--cor-destaque); }
+
+.map-modal__frame { position: relative; aspect-ratio: 16 / 10; background: rgba(244, 239, 227, 0.05); }
+.map-modal__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.map-modal__loading { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; opacity: 0.7; }
+.map-modal__link { display: block; padding: 14px 20px; text-align: center; color: var(--cor-destaque); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------------------------------------------------------
+   Celular e tablet: as etapas viram uma fileira de círculos em cima do card
+   --------------------------------------------------------- */
+@media (max-width: 900px) {
+  .history { grid-template-columns: 1fr; gap: 20px; }
+
+  .history__steps {
+    flex-direction: row;
+    gap: 8px;
+    padding: 12px 4px 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .history__steps::-webkit-scrollbar { display: none; }
+
+  .step {
+    flex: 1 0 76px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: auto;
+    padding: 6px 4px;
+    text-align: center;
+    border-radius: 16px;
+  }
+  .step.is-active { background: none; }
+  .step__thumb { width: 64px; height: 64px; }
+  .step__num { font-size: 1.4rem; }
+  .step__name { font-size: 1.05rem; }
+  .step__sub,
+  .step__chev,
+  .step::after { display: none; }
+
+  .panel__media { aspect-ratio: 16 / 9; }
+  .map-modal__frame { aspect-ratio: 4 / 5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .step,
+  .step__thumb { transition: none; }
+}

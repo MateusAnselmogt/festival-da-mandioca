@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/tema.css">
   <link rel="stylesheet" href="css/timeline.css">
+  <link rel="stylesheet" href="css/historia.css">
 </head>
 <body>
 
@@ -165,9 +166,131 @@
     </section>
 
     <!-- ===================== HISTÓRIA ===================== -->
-    <section class="section" id="historia">
+    <section class="section section--historia" id="historia">
       <div class="section__inner">
-        <h2 class="section__title">História</h2>
+        <h2 class="section__title">História do Festival</h2>
+        <p class="history__sub">Uma tradição que atravessa gerações e mantém viva a nossa cultura.</p>
+
+        <div class="history" data-historia>
+
+          <!-- Etapas (círculos). Para adicionar uma: copie um <button class="step"> E um <article class="panel"> -->
+          <div class="history__steps" role="tablist" aria-label="Etapas da história" aria-orientation="vertical">
+
+        <button class="step is-active" type="button" role="tab" id="aba-origem"
+                aria-controls="painel-origem" aria-selected="true">
+          <!-- Foto do círculo: troque <span class="step__num">1</span> por <img src="assets/img/origem-mini.jpg" alt=""> -->
+          <span class="step__thumb"><span class="step__num">1</span></span>
+          <span class="step__text">
+            <span class="step__name">Origem</span>
+            <span class="step__sub">As raízes de uma tradição</span>
+          </span>
+          <span class="step__chev" aria-hidden="true"></span>
+        </button>
+        <button class="step" type="button" role="tab" id="aba-segregacao"
+                aria-controls="painel-segregacao" aria-selected="false" tabindex="-1">
+          <!-- Foto do círculo: troque <span class="step__num">2</span> por <img src="assets/img/segregacao-mini.jpg" alt=""> -->
+          <span class="step__thumb"><span class="step__num">2</span></span>
+          <span class="step__text">
+            <span class="step__name">Segregação</span>
+            <span class="step__sub">O crescimento do festival</span>
+          </span>
+          <span class="step__chev" aria-hidden="true"></span>
+        </button>
+        <button class="step" type="button" role="tab" id="aba-local"
+                aria-controls="painel-local" aria-selected="false" tabindex="-1">
+          <!-- Foto do círculo: troque <span class="step__num">3</span> por <img src="assets/img/local-mini.jpg" alt=""> -->
+          <span class="step__thumb"><span class="step__num">3</span></span>
+          <span class="step__text">
+            <span class="step__name">Local</span>
+            <span class="step__sub">Onde a cultura se encontra</span>
+          </span>
+          <span class="step__chev" aria-hidden="true"></span>
+        </button>
+        <button class="step" type="button" role="tab" id="aba-tradicao"
+                aria-controls="painel-tradicao" aria-selected="false" tabindex="-1">
+          <!-- Foto do círculo: troque <span class="step__num">4</span> por <img src="assets/img/tradicao-mini.jpg" alt=""> -->
+          <span class="step__thumb"><span class="step__num">4</span></span>
+          <span class="step__text">
+            <span class="step__name">Tradição</span>
+            <span class="step__sub">Um legado que continua</span>
+          </span>
+          <span class="step__chev" aria-hidden="true"></span>
+        </button>
+          </div>
+
+          <!-- Card grande com o conteúdo da etapa escolhida -->
+          <div class="history__card">
+
+        <!-- ETAPA 1: Origem. Foto: troque <div class="placeholder">Foto</div> por <img src="assets/img/origem.jpg" alt="descrição"> -->
+        <article class="panel is-active" role="tabpanel" id="painel-origem" aria-labelledby="aba-origem" tabindex="-1">
+          <div class="panel__media"><div class="placeholder">Foto</div></div>
+          <p class="panel__label"><span>Origem</span></p>
+          <h3 class="panel__title">As raízes de uma tradição</h3>
+          <p class="panel__text">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt
+            ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+          </p>
+          <div class="panel__actions">
+            <button class="btn-outline" type="button" data-proximo>Próximo tópico <span aria-hidden="true">›</span></button>
+          </div>
+        </article>
+        <!-- ETAPA 2: Segregação. Foto: troque <div class="placeholder">Foto</div> por <img src="assets/img/segregacao.jpg" alt="descrição"> -->
+        <article class="panel" role="tabpanel" id="painel-segregacao" aria-labelledby="aba-segregacao" tabindex="-1">
+          <div class="panel__media"><div class="placeholder">Foto</div></div>
+          <p class="panel__label"><span>Segregação</span></p>
+          <h3 class="panel__title">O crescimento do festival</h3>
+          <p class="panel__text">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt
+            ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+          </p>
+          <div class="panel__actions">
+            <button class="btn-outline" type="button" data-proximo>Próximo tópico <span aria-hidden="true">›</span></button>
+          </div>
+        </article>
+        <!-- ETAPA 3: Local. Foto: troque <div class="placeholder">Foto</div> por <img src="assets/img/local.jpg" alt="descrição"> -->
+        <article class="panel" role="tabpanel" id="painel-local" aria-labelledby="aba-local" tabindex="-1">
+          <div class="panel__media"><div class="placeholder">Foto</div></div>
+          <p class="panel__label"><span>Local</span></p>
+          <h3 class="panel__title">Onde a cultura se encontra</h3>
+          <p class="panel__text">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt
+            ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+          </p>
+          <!-- MAPA: troque data-mapa-busca pelo endereço do festival (ex.: "Mercado Municipal, Lagarto - SE").
+               Com chave de API, acrescente data-mapa-embed="https://www.google.com/maps/embed/v1/place?key=SUA_CHAVE&q=..." -->
+          <div class="panel__actions">
+            <button class="btn-solid" type="button" data-abrir-mapa
+                    data-mapa-busca="Lagarto, Sergipe">Ver localização</button>
+            <button class="btn-outline" type="button" data-proximo>Próximo tópico <span aria-hidden="true">›</span></button>
+          </div>
+        </article>
+        <!-- ETAPA 4: Tradição. Foto: troque <div class="placeholder">Foto</div> por <img src="assets/img/tradicao.jpg" alt="descrição"> -->
+        <article class="panel" role="tabpanel" id="painel-tradicao" aria-labelledby="aba-tradicao" tabindex="-1">
+          <div class="panel__media"><div class="placeholder">Foto</div></div>
+          <p class="panel__label"><span>Tradição</span></p>
+          <h3 class="panel__title">Um legado que continua</h3>
+          <p class="panel__text">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt
+            ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+          </p>
+          <div class="panel__actions">
+            <button class="btn-outline" type="button" data-proximo>Voltar ao início <span aria-hidden="true">›</span></button>
+          </div>
+        </article>
+          </div>
+        </div>
+
+        <!-- Janela do mapa (aberta pelo botão "Ver localização") -->
+        <dialog class="map-modal" id="modal-mapa" aria-labelledby="mapa-titulo">
+          <div class="map-modal__bar">
+            <h3 id="mapa-titulo">Localização</h3>
+            <button class="map-modal__close" type="button" aria-label="Fechar mapa">&times;</button>
+          </div>
+          <div class="map-modal__frame" data-mapa-frame>
+            <p class="map-modal__loading">Carregando mapa…</p>
+          </div>
+          <a class="map-modal__link" href="#" target="_blank" rel="noopener" data-mapa-link>Abrir no Google Maps</a>
+        </dialog>
       </div>
     </section>
 
@@ -269,5 +392,6 @@
 
   <script src="js/script.js"></script>
   <script src="js/timeline.js"></script>
+  <script src="js/historia.js"></script>
 </body>
 </html>

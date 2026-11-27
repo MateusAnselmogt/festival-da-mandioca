@@ -229,3 +229,14 @@
 @media (max-width: 420px) {
   .timeline__card { grid-template-columns: 1fr; }
 }
+
+.timeline__cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 72px;
+}
+.timeline__cta .btn-solid {
+  padding: 16px 44px;
+  font-family: var(--fonte-texto);   /* <button> não herda a fonte sozinho */
+  cursor: pointer;
+}

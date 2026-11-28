@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="css/timeline.css">
   <link rel="stylesheet" href="css/historia.css">
   <link rel="stylesheet" href="css/feira.css">
+  <link rel="stylesheet" href="css/lgpd.css">
 </head>
 <body>
 
@@ -200,7 +201,7 @@
         <button class="step" type="button" role="tab" id="aba-local"
                 aria-controls="painel-local" aria-selected="false" tabindex="-1">
           <!-- Foto do círculo: troque <span class="step__num">3</span> por <img src="assets/img/local-mini.jpg" alt=""> -->
-          <span class="step__thumb"><img src="assets/img/Local.jpeg" alt="Local do festival"></span></span>
+          <span class="step__thumb"><img src="assets/img/Local.jpeg" alt="Local do festival"></span>
           <span class="step__text">
             <span class="step__name">Local</span>
             <span class="step__sub">Onde a cultura se encontra</span>
@@ -210,7 +211,7 @@
         <button class="step" type="button" role="tab" id="aba-tradicao"
                 aria-controls="painel-tradicao" aria-selected="false" tabindex="-1">
           <!-- Foto do círculo: troque <span class="step__num">4</span> por <img src="assets/img/tradicao-mini.jpg" alt=""> -->
-          <span class="step__thumb"><img src="assets/img/Descaracterizacao.jpeg" alt="Descaracterização"></span></span>
+          <span class="step__thumb"><img src="assets/img/Descaracterizacao.jpeg" alt="Descaracterização"></span>
           <span class="step__text">
             <span class="step__name">Perda de tradições</span>
             <span class="step__sub">Ampliação e Perda de Identidade</span>
@@ -476,17 +477,90 @@
       </div>
     </section>
 
-    <!-- ===================== LGPD ===================== -->
-    <section class="section" id="lgpd">
+    <!-- ===================== LGPD (Política de Privacidade) ===================== -->
+    <!-- Cada <section class="lgpd__bloco"> é um tópico da política. O índice da esquerda usa o id de cada um.
+         Para adicionar um tópico: copie um bloco E uma linha do índice (a numeração é automática). -->
+    <section class="section section--lgpd" id="lgpd">
       <div class="section__inner">
-        <h2 class="section__title">LGPD</h2>
+        <h2 class="section__title">Política de Privacidade</h2>
+        <p class="lgpd__sub">e Adequação à LGPD</p>
+        <p class="lgpd__data">Última atualização: Novembro de 2026</p>
+
+        <div class="lgpd">
+          <nav class="lgpd__index" aria-label="Índice da política de privacidade">
+            <h3>Nesta página</h3>
+            <ol>
+              <li><a href="#lgpd-apresentacao">Apresentação e finalidade do portal</a></li>
+              <li><a href="#lgpd-dados">Quais dados são coletados e para que servem</a></li>
+              <li><a href="#lgpd-imagem">Direitos de imagem e acervo documental</a></li>
+              <li><a href="#lgpd-armazenamento">Compartilhamento e armazenamento</a></li>
+              <li><a href="#lgpd-direitos">Direitos do titular (Art. 18 da LGPD)</a></li>
+              <li><a href="#lgpd-atendimento">Canal de atendimento</a></li>
+            </ol>
+          </nav>
+
+          <article class="lgpd__doc">
+
+            <section class="lgpd__bloco" id="lgpd-apresentacao">
+              <h3>Apresentação e Finalidade do Portal</h3>
+              <p>O Portal Cultural do Festival da Mandioca (Lagarto/SE) é um projeto acadêmico de caráter jornalístico, histórico e educativo, desenvolvido sem fins comerciais pelos estudantes Jimmy Henrique Santana Santos, Jamisson Filipe Batista de Souza, Gustavo dos Anjos Menezes, Luis Felipe Chagas Carvalho e Mateus Anselmo Rodrigues do Nascimento, sob orientação da Prof.ª Rosana Rocha Siqueira.</p>
+              <p>Em conformidade com a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 – LGPD), esta política esclarece como eventuais informações dos visitantes são tratadas durante o acesso ao site.</p>
+            </section>
+
+            <section class="lgpd__bloco" id="lgpd-dados">
+              <h3>Quais Dados São Coletados e Para Que Servem</h3>
+              <ul>
+                <li><strong>Navegação Livre (Acesso ao Conteúdo):</strong> O acesso às reportagens, à linha do tempo e aos registros culturais não exige cadastro, login ou fornecimento de dados pessoais. A infraestrutura de hospedagem (Vercel) pode registrar apenas dados técnicos básicos e anonimizados (como tipo de navegador e métricas de desempenho) estritamente para garantir a estabilidade e a segurança da página.</li>
+                <li><strong>Formulário de Contato ou Envio de Acervo:</strong> Caso você opte por entrar em contato com a equipe ou enviar fotografias antigas e relatos históricos sobre o Festival da Mandioca, coletaremos apenas os dados fornecidos voluntariamente por você (como nome, e-mail e o material enviado). Essas informações serão usadas exclusivamente para responder à sua mensagem, validar a data/contexto histórico do registro e atribuir os devidos créditos no portal.</li>
+              </ul>
+            </section>
+
+            <section class="lgpd__bloco" id="lgpd-imagem">
+              <h3>Direitos de Imagem e Acervo Documental</h3>
+              <p>As fotografias históricas e documentais exibidas neste site integram pesquisas acadêmicas (incluindo o estudo apresentado na Semext) ou acervos cedidos para fins estritamente educativos e de preservação da memória cultural de Lagarto/SE. Caso você identifique sua imagem ou seja detentor dos direitos autorais de algum registro publicado e deseje solicitar a inclusão de créditos específicos ou a remoção do conteúdo, o pedido será atendido prontamente pela equipe.</p>
+            </section>
+
+            <section class="lgpd__bloco" id="lgpd-armazenamento">
+              <h3>Compartilhamento e Armazenamento</h3>
+              <p>Os dados enviados pelos usuários não são vendidos, alugados ou compartilhados com terceiros ou plataformas de publicidade. As informações permanecem armazenadas sob responsabilidade da equipe acadêmica apenas pelo período necessário para o cumprimento dos objetivos educativos e avaliativos da disciplina de Gerência de Projetos.</p>
+            </section>
+
+            <section class="lgpd__bloco" id="lgpd-direitos">
+              <h3>Direitos do Titular (Art. 18 da LGPD)</h3>
+              <p>A qualquer momento, você pode solicitar à equipe responsável pelo portal:</p>
+              <ul>
+                <li>A confirmação da existência de tratamento e o acesso aos dados que você nos enviou;</li>
+                <li>A correção de dados incompletos, inexatos ou desatualizados (incluindo créditos de autoria em fotos);</li>
+                <li>A revogação do consentimento e a exclusão definitiva de suas mensagens, dados de contato ou materiais enviados.</li>
+              </ul>
+            </section>
+
+            <section class="lgpd__bloco" id="lgpd-atendimento">
+              <h3>Canal de Atendimento</h3>
+              <p>Para exercer seus direitos previstos na LGPD ou tirar dúvidas sobre esta política, utilize o formulário disponível na aba Contato deste portal, direcionando sua solicitação à equipe de desenvolvimento do projeto.</p>
+            </section>
+
+          </article>
+        </div>
       </div>
     </section>
+
+    <!-- ===================== AVISO DE PRIVACIDADE E COOKIES (rodapé) ===================== -->
+    <!-- Fica fixo embaixo até a pessoa clicar em "Entendi e fechar" (o js/lgpd.js guarda a escolha). -->
+    <aside class="cookie" id="aviso-lgpd" role="region" aria-label="Aviso de privacidade e cookies" hidden>
+      <p class="cookie__texto">
+        <strong>Transparência e Privacidade (LGPD):</strong> Este portal tem caráter estritamente acadêmico, cultural e documental, sem fins lucrativos. Coletamos apenas dados essenciais de navegação para o funcionamento técnico da plataforma e informações enviadas voluntariamente por você na seção de contato ou colaboração de acervo, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018). Ao continuar navegando, você concorda com a nossa <a href="#lgpd">Política de Privacidade</a>.
+      </p>
+      <div class="cookie__acoes">
+        <button class="btn-solid" type="button" data-aviso-fechar>Entendi e fechar</button>
+      </div>
+    </aside>
   </main>
 
   <script src="js/script.js"></script>
   <script src="js/timeline.js"></script>
   <script src="js/historia.js"></script>
   <script src="js/feira.js"></script>
+  <script src="js/lgpd.js"></script>
 </body>
 </html>

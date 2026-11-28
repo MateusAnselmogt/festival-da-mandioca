@@ -1,0 +1,98 @@
+/* =========================================================
+   LGPD — política de privacidade (seção) + aviso de cookies (rodapé)
+   Carregue DEPOIS de style.css e tema.css.
+   ========================================================= */
+
+/* ---------- Seção: índice (esquerda) + texto (direita) ---------- */
+.section--lgpd { background: var(--cor-fundo); }
+
+.lgpd__sub {
+  margin: 0 0 4px; text-align: center;
+  font-size: 0.85rem; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--cor-destaque);
+}
+.lgpd__data { margin: 0 0 48px; text-align: center; font-size: 0.95rem; opacity: 0.7; }
+
+.lgpd {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+
+/* Índice: acompanha a rolagem no computador */
+.lgpd__index {
+  position: sticky;
+  top: calc(var(--altura-menu) + 24px);
+  padding: 20px 22px;
+  background: rgba(var(--overlay-rgb), 0.5);
+  border: 1px solid var(--cor-borda);
+  border-radius: 18px;
+}
+.lgpd__index h3 { margin: 0 0 12px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cor-destaque); }
+.lgpd__index ol { margin: 0; padding: 0; list-style: none; counter-reset: indice; }
+.lgpd__index li { counter-increment: indice; }
+.lgpd__index a {
+  display: flex; gap: 10px; padding: 8px 0;
+  font-size: 0.95rem; line-height: 1.35; color: var(--cor-texto); text-decoration: none; opacity: 0.75;
+  transition: color 0.3s, opacity 0.3s;
+}
+.lgpd__index a::before { content: counter(indice) "."; flex: none; min-width: 1.4em; color: var(--cor-destaque); }
+.lgpd__index a:hover,
+.lgpd__index a:focus-visible,
+.lgpd__index a.is-active { opacity: 1; color: var(--cor-destaque); }
+
+/* Texto da política */
+.lgpd__doc { counter-reset: tema; }
+.lgpd__bloco {
+  counter-increment: tema;
+  padding: 0 0 32px; margin: 0 0 32px;
+  border-bottom: 1px solid rgba(244, 239, 227, 0.12);
+  scroll-margin-top: calc(var(--altura-menu) + 24px);
+}
+.lgpd__bloco:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+.lgpd__bloco h3 {
+  margin: 0 0 14px;
+  font-family: var(--fonte-titulo); font-size: clamp(1.4rem, 2.4vw, 1.8rem); font-weight: 600; line-height: 1.2;
+  color: var(--cor-destaque);
+}
+.lgpd__bloco h3::before { content: counter(tema) ". "; }
+.lgpd__bloco p { margin: 0 0 14px; max-width: 75ch; font-size: 1.02rem; line-height: 1.8; opacity: 0.92; }
+.lgpd__bloco ul { margin: 0 0 14px; padding-left: 1.2em; max-width: 75ch; }
+.lgpd__bloco li { margin-bottom: 10px; font-size: 1.02rem; line-height: 1.75; opacity: 0.92; }
+.lgpd__bloco li::marker { color: var(--cor-destaque); }
+.lgpd__bloco strong { color: var(--cor-texto); }
+
+/* ---------- Aviso de privacidade e cookies (rodapé) ---------- */
+.cookie {
+  position: fixed; z-index: 90;
+  left: 50%; bottom: 16px; transform: translateX(-50%);
+  width: min(1000px, calc(100% - 32px));
+  display: flex; align-items: center; gap: 24px;
+  padding: 18px 22px;
+  color: var(--cor-texto);
+  background: rgba(9, 14, 11, 0.97);
+  border: 1px solid var(--cor-borda); border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  animation: cookie-sobe 0.5s ease both;
+}
+.cookie[hidden] { display: none; }
+.cookie__texto { margin: 0; font-size: 0.92rem; line-height: 1.6; }
+.cookie__texto strong { color: var(--cor-destaque); }
+.cookie__texto a { color: var(--cor-destaque); text-decoration: underline; text-underline-offset: 3px; }
+.cookie__acoes { flex: none; display: flex; flex-wrap: wrap; gap: 10px; }
+.cookie__acoes .btn-solid { padding: 12px 24px; font-family: var(--fonte-texto); cursor: pointer; white-space: nowrap; }
+
+@keyframes cookie-sobe { from { opacity: 0; transform: translate(-50%, 20px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+/* ---------- Celular ---------- */
+@media (max-width: 900px) {
+  .lgpd { grid-template-columns: 1fr; }
+  .lgpd__index { position: static; }
+}
+@media (max-width: 720px) {
+  .cookie { flex-direction: column; align-items: stretch; gap: 14px; padding: 16px; bottom: 10px; width: calc(100% - 20px); }
+  .cookie__texto { font-size: 0.85rem; line-height: 1.5; }
+  .cookie__acoes .btn-solid { width: 100%; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { .cookie { animation: none; } }

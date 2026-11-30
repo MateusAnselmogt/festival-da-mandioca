@@ -1,0 +1,124 @@
+/* =========================================================
+   PRAÇA — fotos, texto, "Mais festividades" (2 fotos + vídeo) e mapa
+   Carregue DEPOIS de style.css e tema.css.
+   Ajustes rápidos ficam nas variáveis logo abaixo.
+   ========================================================= */
+
+.section--praca {
+  /* --praca-fundo: foto opcional de fundo, ex.: url(../assets/img/fundo-praca.jpg) */
+  --praca-proporcao: 16 / 9;          /* formato das 2 fotos do topo (ex.: 3 / 2, 21 / 9) */
+  --praca-proporcao-card: 16 / 10;    /* formato das fotos/vídeo de "Mais festividades" */
+  --praca-enquadramento: center;      /* parte da foto que aparece (ex.: center top) */
+
+  background-color: var(--cor-fundo-alt);
+  background-image:
+    linear-gradient(rgba(var(--overlay-rgb), 0.78), rgba(var(--overlay-rgb), 0.92)),
+    var(--praca-fundo, none);
+  background-size: cover;
+  background-position: center;
+}
+
+/* Título com linhas dos lados (usado em "A Praça", "Mais festividades" e "Localização") */
+.praca__linha {
+  display: flex; align-items: center; gap: clamp(16px, 3vw, 32px);
+  margin: 0 0 32px;
+  text-align: center;
+}
+.praca__linha::before,
+.praca__linha::after { content: ""; flex: 1; height: 1px; background: var(--cor-borda); }
+h3.praca__linha {
+  margin-top: 72px;
+  font-family: var(--fonte-titulo); font-weight: 600;
+  font-size: clamp(1.9rem, 3.6vw, 2.8rem); line-height: 1.1;
+}
+
+/* ---------- Foto com crédito ---------- */
+.praca__fotos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+
+.praca__foto { position: relative; margin: 0; overflow: hidden; border: 1px solid var(--cor-borda); border-radius: 20px; background: var(--cor-fundo-escuro); }
+.praca__media { position: relative; aspect-ratio: var(--praca-proporcao); }
+.praca__media img,
+.praca__media .placeholder {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; aspect-ratio: auto;
+  object-fit: cover; object-position: var(--praca-enquadramento);
+  border-radius: 0; border: 0;
+}
+.praca__credito {
+  position: absolute; left: 0; right: 0; bottom: 0; margin: 0;
+  padding: 28px 16px 10px;
+  font-size: 0.8rem; font-style: italic; letter-spacing: 0.02em;
+  background: linear-gradient(transparent, rgba(var(--overlay-rgb), 0.88));
+}
+
+/* ---------- Texto de apresentação ---------- */
+.praca__texto { max-width: 78ch; margin: 48px auto 0; }
+.praca__texto p { margin: 0 0 20px; font-size: 1.08rem; line-height: 1.85; opacity: 0.93; }
+.praca__texto p:first-child::first-line { color: var(--cor-destaque); font-weight: 600; }
+
+/* ---------- Mais festividades: 3 cards ---------- */
+.praca__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+
+.praca__card {
+  display: flex; flex-direction: column;
+  padding: 24px;
+  background: rgba(var(--overlay-rgb), 0.55);
+  border: 1px solid var(--cor-borda); border-radius: 22px;
+}
+.praca__card h4 { margin: 0 0 8px; font-family: var(--fonte-titulo); font-size: clamp(1.5rem, 2.2vw, 1.9rem); font-weight: 600; line-height: 1.15; color: var(--cor-destaque); }
+.praca__card p { margin: 0 0 18px; font-size: 0.98rem; line-height: 1.65; opacity: 0.9; }
+.praca__card .praca__media,
+.praca__card .praca__video { margin-top: auto; border-radius: 14px; overflow: hidden; aspect-ratio: var(--praca-proporcao-card); }
+.praca__card .praca__credito { position: static; padding: 0; margin: 10px 0 0; background: none; opacity: 0.7; }
+
+/* Vídeo do YouTube: só carrega quando a pessoa clica em reproduzir */
+.praca__video { position: relative; background: var(--cor-fundo-escuro); }
+.praca__video iframe,
+.praca__video .praca__capa { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.praca__capa { object-fit: cover; }
+.praca__play {
+  position: absolute; inset: 0; width: 100%; padding: 0;
+  display: grid; place-items: center; gap: 8px; align-content: center;
+  color: var(--cor-texto); font: inherit; background: rgba(var(--overlay-rgb), 0.35);
+  border: 0; cursor: pointer; transition: background 0.3s;
+}
+.praca__play:hover,
+.praca__play:focus-visible { background: rgba(var(--overlay-rgb), 0.15); }
+.praca__play-icone {
+  display: grid; place-items: center; width: 64px; height: 64px;
+  color: var(--cor-destaque); background: rgba(var(--overlay-rgb), 0.75);
+  border: 2px solid var(--cor-destaque); border-radius: 50%;
+  transition: background 0.3s, color 0.3s;
+}
+.praca__play:hover .praca__play-icone,
+.praca__play:focus-visible .praca__play-icone { color: var(--cor-sobre-destaque); background: var(--cor-destaque); }
+.praca__play-texto { font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.praca__video.is-vazio .praca__play { cursor: default; }
+.praca__video.is-vazio .praca__play-icone { opacity: 0.5; }
+
+/* ---------- Localização ---------- */
+.praca__local {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(20px, 4vw, 48px); align-items: center;
+  padding: clamp(20px, 3vw, 32px);
+  background: rgba(var(--overlay-rgb), 0.55);
+  border: 1px solid var(--cor-borda); border-radius: 24px;
+}
+.praca__local h4 { margin: 0 0 14px; font-family: var(--fonte-titulo); font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 600; line-height: 1.1; }
+.praca__endereco { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 24px; font-size: 1rem; line-height: 1.6; opacity: 0.92; }
+.praca__endereco svg { flex: none; margin-top: 3px; color: var(--cor-destaque); }
+.praca__local .btn-solid { display: inline-block; }
+
+.praca__mapa { position: relative; width: 100%; min-width: 0; aspect-ratio: 16 / 10; min-height: 260px; overflow: hidden; border-radius: 16px; background: var(--cor-fundo-escuro); }
+.praca__mapa iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* ---------- Tablet e celular ---------- */
+@media (max-width: 1000px) {
+  .praca__cards { grid-template-columns: 1fr; max-width: 640px; margin-inline: auto; }
+}
+@media (max-width: 720px) {
+  .praca__fotos { grid-template-columns: 1fr; }
+  .praca__local { grid-template-columns: minmax(0, 1fr); }
+  .praca__mapa { min-height: 0; aspect-ratio: 4 / 3; }
+  h3.praca__linha { margin-top: 56px; }
+  .praca__texto { margin-top: 36px; }
+}

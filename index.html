@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="css/timeline.css">
   <link rel="stylesheet" href="css/historia.css">
   <link rel="stylesheet" href="css/feira.css">
+  <link rel="stylesheet" href="css/praca.css">
   <link rel="stylesheet" href="css/lgpd.css">
 </head>
 <body>
@@ -31,6 +32,7 @@
       <a class="pill" href="#linha-do-tempo">Linha do Tempo</a>
       <a class="pill" href="#historia">História</a>
       <a class="pill" href="#galeria">Feira</a>
+      <a class="pill" href="#praca">Praça</a>
 
       <a class="pill" href="#quem-somos">Sobre</a>
       <a class="pill" href="#lgpd">LGPD</a>
@@ -412,6 +414,92 @@
       </dialog>
     </section>
 
+    <!-- ===================== PRAÇA ===================== -->
+    <!-- Ordem: título + 2 fotos (crédito Gustavo) + texto, "Mais festividades" (2 fotos + vídeo) e Localização.
+         Fotos: troque <div class="placeholder">Foto</div> por <img src="assets/img/Praca/arquivo.jpg" alt="descrição">
+         Crédito: edite o texto de <p class="praca__credito">. Para tirar o crédito, apague a linha. -->
+    <section class="section section--praca" id="praca">
+      <div class="section__inner">
+
+        <h2 class="section__title praca__linha">A Praça</h2>
+
+        <!-- 2 fotos principais -->
+        <div class="praca__fotos">
+          <figure class="praca__foto">
+            <div class="praca__media"><img src="assets/img/Local/praca1.jpeg" alt="Foto 1"></div>
+            <figcaption class="praca__credito">Foto: Gustavo dos Anjos, 2026</figcaption>
+          </figure>
+          <figure class="praca__foto">
+            <div class="praca__media"><img src="assets/img/Local/praca2.jpeg" alt="Foto 2"></div>
+            <figcaption class="praca__credito">Foto: Gustavo dos Anjos, 2026</figcaption>
+          </figure>
+        </div>
+
+        <!-- Texto de apresentação -->
+        <div class="praca__texto">
+          <p>Muito mais do que um ponto geográfico no mapa de Lagarto, a Praça Tanque Grande é o grande palco a céu aberto onde a cidade se encontra, celebra e constrói suas memórias coletivas. Símbolo de vitalidade urbana e acolhimento, esse espaço emblemático pulsa diariamente no ritmo do povo lagartense.</p>
+          <p>É também ali que funciona o Mercado Municipal José Correa Sobrinho, local onde a população se reúne atualmente para fazer sua feira, encontrando carnes, verduras e toda a diversidade de produtos que antigamente eram comercializados nas tradicionais barracas de madeira.</p>
+          <p>Ao longo de todo o ano, o território se reinventa para dar vida aos maiores momentos de lazer, cultura e convivência do município. É nesse cenário que o brilho das luzes, a música e a energia das multidões ganham proporções inesquecíveis, acolhendo desde os grandes palcos e shows do Festival da Mandioca contemporâneo até o encantamento dos circos itinerantes, a magia dos parques de diversões e os encontros em família que atravessam gerações.</p>
+          <p>Democrática, viva e pulsante, a Praça Tanque Grande consagra-se como o verdadeiro ponto de encontro do cotidiano, da cultura e da alegria em Lagarto.</p>
+        </div>
+
+        <!-- MAIS FESTIVIDADES: 2 fotos + 1 vídeo (copie um <article class="praca__card"> para adicionar outro) -->
+        <h3 class="praca__linha">Mais festividades</h3>
+        <div class="praca__cards">
+
+          <article class="praca__card">
+            <h4>Circos itinerantes</h4>
+            <p>Ao longo do ano, o espaço recebe temporadas de circos itinerantes, com espetáculos que reúnem famílias inteiras.</p>
+            <div class="praca__media"><img src="assets/img/Local/circo.png" alt="Circo"></div>
+            <p class="praca__credito">Foto: Rosana Siqueira, 2023</p>
+          </article>
+
+          <article class="praca__card">
+            <h4>Festividade</h4>
+            <p>Shows, grandes atrações musicais e noites de muita animação que reúnem moradores e visitantes em uma das maiores festas de Lagarto.</p>
+            <div class="praca__media"><img src="assets/img/Local/Festa.jpeg" alt="Festa"></div>
+            <p class="praca__credito">Foto: Luis Antônio, 2025</p>
+          </article>
+
+          <article class="praca__card">
+            <h4>A praça em movimento</h4>
+            <p>Um pouco da energia, das luzes e da música que tomam a Praça Tanque Grande nos dias de festa.</p>
+            <!-- VÍDEO (YouTube): troque ID_DO_VIDEO pelo código do vídeo (veja js/praca.js).
+                 Capa opcional: data-capa="assets/img/Praca/capa-video.jpg"
+                 Para usar um arquivo MP4 em vez do YouTube, troque este <div> por:
+                 <video class="praca__video" src="assets/video/praca.mp4" controls preload="metadata" playsinline poster="assets/img/Praca/capa-video.jpg"></video> -->
+            <div class="praca__video" data-youtube="U3MbAMR8cPE" data-titulo="Vídeo: a Praça do Tanque Grande em movimento">
+              <button class="praca__play" type="button" aria-label="Reproduzir vídeo">
+                <span class="praca__play-icone" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"></path></svg>
+                </span>
+                <span class="praca__play-texto">Reproduzir vídeo</span>
+              </button>
+            </div>
+            <p class="praca__credito">Vídeo: Jimmy Henrique, 2021</p>
+          </article>
+
+        </div>
+
+        <!-- LOCALIZAÇÃO: mapa visível (carrega quando a pessoa chega perto da seção) -->
+        <h3 class="praca__linha">Localização</h3>
+        <div class="praca__local">
+          <div>
+            <h4>Praça do Tanque Grande</h4>
+            <p class="praca__endereco">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"></path></svg>
+              <span>Av. Sindicalista Antônio Francisco da Rocha, 400 • Centro, Lagarto - SE<br>Ponto de encontro dos eventos municipais</span>
+            </p>
+            <a class="btn-solid" href="https://www.google.com/maps/search/?api=1&query=Pra%C3%A7a%20do%20Tanque%20Grande%2C%20Av.%20Sindicalista%20Ant%C3%B4nio%20Francisco%20da%20Rocha%2C%20400%2C%20Centro%2C%20Lagarto%20-%20SE" target="_blank" rel="noopener">Abrir no Google Maps</a>
+          </div>
+          <div class="praca__mapa">
+            <iframe src="https://www.google.com/maps?q=Pra%C3%A7a%20do%20Tanque%20Grande%2C%20Av.%20Sindicalista%20Ant%C3%B4nio%20Francisco%20da%20Rocha%2C%20400%2C%20Centro%2C%20Lagarto%20-%20SE&output=embed" title="Mapa da Praça do Tanque Grande, em Lagarto/SE" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
     <!-- ===================== QUEM SOMOS ===================== -->
     <section class="section section--alt" id="quem-somos">
       <div class="section__inner">
@@ -496,6 +584,7 @@
               <li><a href="#lgpd-dados">Quais dados são coletados e para que servem</a></li>
               <li><a href="#lgpd-imagem">Direitos de imagem e acervo documental</a></li>
               <li><a href="#lgpd-armazenamento">Compartilhamento e armazenamento</a></li>
+              <li><a href="#lgpd-terceiros">Serviços de terceiros (Google e YouTube)</a></li>
               <li><a href="#lgpd-direitos">Direitos do titular (Art. 18 da LGPD)</a></li>
               <li><a href="#lgpd-atendimento">Canal de atendimento</a></li>
             </ol>
@@ -525,6 +614,17 @@
             <section class="lgpd__bloco" id="lgpd-armazenamento">
               <h3>Compartilhamento e Armazenamento</h3>
               <p>Os dados enviados pelos usuários não são vendidos, alugados ou compartilhados com terceiros ou plataformas de publicidade. As informações permanecem armazenadas sob responsabilidade da equipe acadêmica apenas pelo período necessário para o cumprimento dos objetivos educativos e avaliativos da disciplina de Gerência de Projetos.</p>
+            </section>
+
+            <section class="lgpd__bloco" id="lgpd-terceiros">
+              <h3>Serviços de Terceiros (Google e YouTube)</h3>
+              <p>Para funcionar, o portal utiliza alguns serviços externos que, ao serem carregados, podem receber dados técnicos do seu navegador, como endereço IP, tipo de dispositivo e página de origem:</p>
+              <ul>
+                <li><strong>Google Fonts:</strong> carrega as fontes de texto do site ao abrir qualquer página.</li>
+                <li><strong>Google Maps:</strong> o mapa da seção Praça é carregado quando você se aproxima dessa seção, e o mapa da etapa Local, na História, só é carregado quando você clica em “Ver localização”.</li>
+                <li><strong>YouTube (modo de privacidade ampliada):</strong> o vídeo da seção Praça só é carregado quando você clica em reproduzir.</li>
+              </ul>
+              <p>O portal não instala ferramentas próprias de publicidade ou de rastreamento de visitantes. Os serviços acima são regidos pelas respectivas políticas de privacidade do Google.</p>
             </section>
 
             <section class="lgpd__bloco" id="lgpd-direitos">
@@ -563,6 +663,7 @@
   <script src="js/timeline.js"></script>
   <script src="js/historia.js"></script>
   <script src="js/feira.js"></script>
+  <script src="js/praca.js"></script>
   <script src="js/lgpd.js"></script>
 </body>
 </html>

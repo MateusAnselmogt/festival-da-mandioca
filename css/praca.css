@@ -55,7 +55,6 @@ h3.praca__linha {
 /* ---------- Texto de apresentação ---------- */
 .praca__texto { max-width: 78ch; margin: 48px auto 0; }
 .praca__texto p { margin: 0 0 20px; font-size: 1.08rem; line-height: 1.85; opacity: 0.93; }
-.praca__texto p:first-child::first-line { color: var(--cor-destaque); font-weight: 600; }
 
 /* ---------- Mais festividades: 3 cards ---------- */
 /* 2 cards de foto lado a lado (grandes) e, embaixo, o card do vídeo ocupando a largura toda */
@@ -121,7 +120,6 @@ h3.praca__linha {
 /* ---------- A Feira: texto + mosaico de 3 fotos ---------- */
 .praca__feira { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
 .praca__feira-texto p { margin: 0 0 18px; font-size: 1.05rem; line-height: 1.8; opacity: 0.93; }
-.praca__feira-texto p:first-child::first-line { color: var(--cor-destaque); font-weight: 600; }
 .praca__mosaico {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr));
   gap: 14px; aspect-ratio: 4 / 3;                      /* formato do conjunto de fotos */

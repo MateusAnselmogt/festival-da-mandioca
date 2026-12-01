@@ -1,7 +1,7 @@
 /* ===== SOBRE NÓS =====
    Para mudar: cores/medidas nas variáveis abaixo. Foto das folhas: assets/img/Sobre/mandioca.jpg */
 .sobre {
-  --sobre-foto: url("../assets/img/Sobre/mandioca.jpg");
+  --sobre-foto: url("../assets/img/Feira/Feira.jpg");
   --sobre-folha-raio: 0 100% 0 100%;     /* formato de folha */
   --sobre-card-fundo: rgba(255,255,255,.05);
 }
@@ -37,7 +37,8 @@
 .equipe__foto { position: relative; aspect-ratio: 1 / 1; border-radius: 14px; overflow: hidden; background: radial-gradient(circle at 30% 20%, #2c4a2f, var(--cor-fundo-escuro)); }
 .equipe__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .equipe__info h4 { font-family: var(--fonte-titulo); font-size: 1.3rem; line-height: 1.2; margin: 0 0 4px; }
-.equipe__info p { font-style: italic; color: var(--cor-destaque); margin: 0 0 8px; }
+.equipe__funcao { font-style: italic; color: var(--cor-destaque); margin: 0 0 8px; }
+.equipe__bio { margin: 0 0 10px; font-size: .92rem; line-height: 1.55; opacity: .85; }
 .equipe__folha { width: 20px; height: 20px; fill: var(--cor-destaque); opacity: .8; }
 
 .sobre__faixa { margin-top: 64px; padding: 36px 24px; text-align: center; border-radius: 22px; background: linear-gradient(135deg, rgba(185,212,166,.12), rgba(185,212,166,.03)); border: 1px solid rgba(185,212,166,.2); }
@@ -53,3 +54,52 @@
   .equipe__card { grid-template-columns: 104px minmax(0,1fr); gap: 12px; }
   .equipe__info h4 { font-size: 1.1rem; }
 }
+
+/* ===== INTERAÇÕES E MOVIMENTO ===== */
+/* entrada suave ao rolar (o sobre.js adiciona .is-visible) */
+.sobre.js-ok .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; transition-delay: var(--atraso, 0s); }
+.sobre.js-ok .reveal.is-visible { opacity: 1; transform: none; }
+
+/* folhas: flutuam devagar e acompanham o mouse */
+.sobre__folha { transition: transform .4s ease, box-shadow .4s ease; box-shadow: 0 18px 40px rgba(0,0,0,.35); will-change: transform; }
+.sobre__folha--1 { animation: folha-flutua 7s ease-in-out infinite; }
+.sobre__folha--2 { animation: folha-flutua 8.5s ease-in-out -2s infinite; }
+.sobre__folha--3 { animation: folha-flutua 9.5s ease-in-out -4s infinite; }
+@keyframes folha-flutua { 0%,100% { translate: 0 0; rotate: 0deg; } 50% { translate: 0 -12px; rotate: 2.5deg; } }
+.sobre__folhas:hover .sobre__folha { box-shadow: 0 24px 50px rgba(0,0,0,.45), 0 0 0 1px rgba(185,212,166,.4); }
+
+/* ícone de folha do título balança */
+.sobre__orn { transform-origin: 20% 90%; animation: folha-balanca 4s ease-in-out infinite; }
+@keyframes folha-balanca { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(10deg); } }
+
+/* título com sublinhado que cresce */
+.sobre__titulo { position: relative; display: inline-block; }
+.sobre__titulo::after { content: ""; position: absolute; left: 0; bottom: -6px; height: 3px; width: 0; border-radius: 3px; background: linear-gradient(90deg, var(--cor-destaque), transparent); transition: width 1s ease .4s; }
+.sobre.js-ok .sobre__texto.is-visible .sobre__titulo::after,
+.sobre:not(.js-ok) .sobre__titulo::after { width: 100%; }
+.sobre__ifs { display: inline-block; padding: 5px 14px; border: 1px solid rgba(185,212,166,.35); border-radius: 999px; background: rgba(185,212,166,.08); }
+
+/* botão com seta que anda */
+.sobre__botao span { display: inline-block; transition: transform .25s; }
+.sobre__botao:hover span { transform: translateX(5px); }
+
+/* cards da equipe */
+.equipe__card { position: relative; overflow: hidden; transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease, background-color .35s ease; }
+.equipe__card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, transparent 30%, rgba(185,212,166,.14) 50%, transparent 70%); transform: translateX(-120%); transition: transform .8s ease; pointer-events: none; }
+.equipe__card:hover { transform: translateY(-6px); border-color: rgba(185,212,166,.55); background: rgba(185,212,166,.08); box-shadow: 0 18px 36px rgba(0,0,0,.35); }
+.equipe__card:hover::before { transform: translateX(120%); }
+.equipe__foto img { transition: transform .6s ease; }
+.equipe__card:hover .equipe__foto img { transform: scale(1.08); }
+.equipe__folha { transition: transform .5s ease; }
+.equipe__card:hover .equipe__folha { transform: rotate(360deg) scale(1.2); }
+
+/* faixa final: brilho que passeia */
+.sobre__faixa { position: relative; overflow: hidden; }
+.sobre__faixa::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 35%, rgba(185,212,166,.12) 50%, transparent 65%); transform: translateX(-100%); animation: faixa-brilho 6s ease-in-out infinite; pointer-events: none; }
+@keyframes faixa-brilho { 0%, 55% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sobre *, .sobre *::before, .sobre *::after { animation: none !important; transition: none !important; }
+  .sobre.js-ok .reveal { opacity: 1; transform: none; }
+}
+.sobre__orn { display: block; }

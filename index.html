@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lagarto em Movimento</title>
+  <title>Festival da Mandioca | Lagarto/SE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
@@ -17,8 +17,12 @@
   <link rel="stylesheet" href="css/lgpd.css">
   <link rel="stylesheet" href="css/sobre.css">
   <link rel="stylesheet" href="css/menu-rodape.css">
+  <link rel="stylesheet" href="css/fundo.css">
 </head>
 <body>
+
+  <!-- Foto de fundo fixa (escurecida), aparece da Linha do Tempo até o Sobre Nós. Veja css/fundo.css -->
+  <div class="fundo-site" aria-hidden="true"></div>
 
   <!-- ===================== MENU ===================== -->
   <!-- Cada href="#algo" leva até a <section id="algo"> correspondente.
@@ -35,12 +39,9 @@
       <a class="pill" href="#historia">História</a>
       <a class="pill" href="#galeria">Sabores</a>
       <a class="pill" href="#praca">O Palco</a>
-
       <a class="pill" href="#quem-somos">Sobre nós</a>
       <a class="pill" href="#lgpd">LGPD</a>
     </nav>
-
-   
   </header>
 
   <main>
@@ -51,7 +52,7 @@
       <div class="hero__media">
 
         <!-- OPÇÃO : IMAGEM (ativa) -->
-        <img src="assets/img/Principal.jpeg" alt="Descrição da imagem de fundo">
+        <img src="assets/img/Principal.jpeg" alt="Feira e Praça do Tanque Grande em Lagarto/SE">
 
 
       </div>
@@ -68,7 +69,7 @@
 
         <h1 class="hero__title">Festival da <em>Mandioca</em></h1>
         <p class="hero__text">
-            Idealizado por Seu Walmir, o festival celebra a cultura e a culinária da mandioca, reunindo a comunidade em torno de tradições e sabores únicos.
+            Idealizado por Seu Valmir, o festival celebra a cultura e a culinária da mandioca, reunindo a comunidade em torno de tradições e sabores únicos.
             A feira livre à transformação em megaevento: A memória cultural de Lagarto/SE
         </p>
 
@@ -93,13 +94,10 @@
     <!-- ===================== LINHA DO TEMPO ===================== -->
     <!-- Cada <li class="timeline__item"> é um marco da história.
          Para adicionar um: copie um bloco inteiro. Para tirar: apague o bloco.
-         O caminho e a luz são desenhados pelo timeline.js, não precisa mexer.
-         Foto: troque o <div class="placeholder"> por <img src="img/marco1.jpg" alt="...">
-         Sem foto: apague a <div class="timeline__photo">. -->
+         O caminho e a luz são desenhados pelo timeline.js, não precisa mexer. -->
     <section class="section section--deep" id="linha-do-tempo">
       <div class="section__inner">
         <h2 class="section__title">Linha do Tempo</h2>
-        
 
         <div class="timeline" data-timeline>
 
@@ -116,8 +114,8 @@
             <li class="timeline__item">
               <span class="timeline__dot" aria-hidden="true"></span>
               <article class="timeline__card">
-                <div class ="timeline__photo">
-                    <img src="assets/img/Historia/Valmir_Linha.jpeg" alt="Foto de Seu Walmir">
+                <div class="timeline__photo">
+                    <img src="assets/img/Historia/Valmir_Linha.jpeg" alt="Foto de Seu Valmir">
                 </div>
                 <div class="timeline__body">
                   <h3 class="timeline__heading">A Origem — Seu Valmir</h3>
@@ -140,7 +138,7 @@
               </article>
             </li>
 
-            <!-- MARCO 3 (sem foto, com etiqueta de pausa) -->
+            <!-- MARCO 3 (com etiqueta de pausa) -->
             <li class="timeline__item timeline__item--pausa">
               <span class="timeline__dot" aria-hidden="true"></span>
               <article class="timeline__card">
@@ -155,7 +153,7 @@
               </article>
             </li>
 
-            <!-- MARCO 4 (sem foto) -->
+            <!-- MARCO 4 -->
             <li class="timeline__item">
               <span class="timeline__dot" aria-hidden="true"></span>
               <article class="timeline__card">
@@ -190,7 +188,6 @@
 
         <button class="step is-active" type="button" role="tab" id="aba-origem"
                 aria-controls="painel-origem" aria-selected="true">
-          <!-- Foto do círculo: troque <span class="step__num">1</span> por <img src="assets/img/origem-mini.jpg" alt=""> -->
           <span class="step__thumb"><img src="assets/img/Historia/Valmir_Linha.jpeg" alt="Origem seu Valmir"></span>
           <span class="step__text">
             <span class="step__name">Origem</span>
@@ -200,8 +197,7 @@
         </button>
         <button class="step" type="button" role="tab" id="aba-segregacao"
                 aria-controls="painel-segregacao" aria-selected="false" tabindex="-1">
-          <!-- Foto do círculo: troque <span class="step__num">2</span> por <img src="assets/img/segregacao-mini.jpg" alt=""> -->
-          <span class="step__thumb"><img src="assets/img/Historia/Suspensao (2).JPG" alt="Suspensão do festival"></span>
+          <span class="step__thumb"><img src="assets/img/Historia/Suspensao2.JPG" alt="Suspensão do festival"></span>
           <span class="step__text">
             <span class="step__name">Suspensão</span>
             <span class="step__sub">Interrupção do festival</span>
@@ -210,7 +206,6 @@
         </button>
         <button class="step" type="button" role="tab" id="aba-local"
                 aria-controls="painel-local" aria-selected="false" tabindex="-1">
-          <!-- Foto do círculo: troque <span class="step__num">3</span> por <img src="assets/img/local-mini.jpg" alt=""> -->
           <span class="step__thumb"><img src="assets/img/Historia/Local.jpeg" alt="Local do festival"></span>
           <span class="step__text">
             <span class="step__name">Local</span>
@@ -220,7 +215,6 @@
         </button>
         <button class="step" type="button" role="tab" id="aba-tradicao"
                 aria-controls="painel-tradicao" aria-selected="false" tabindex="-1">
-          <!-- Foto do círculo: troque <span class="step__num">4</span> por <img src="assets/img/tradicao-mini.jpg" alt=""> -->
           <span class="step__thumb"><img src="assets/img/Historia/Descaracterizacao.jpeg" alt="Descaracterização"></span>
           <span class="step__text">
             <span class="step__name">Perda de tradições</span>
@@ -233,7 +227,7 @@
           <!-- Card grande com o conteúdo da etapa escolhida -->
           <div class="history__card">
 
-        <!-- ETAPA 1: Origem. Foto: troque <div class="placeholder">Foto</div> por <img src="assets/img/origem.jpg" alt="descrição"> -->
+        <!-- ETAPA 1 -->
         <article class="panel is-active" role="tabpanel" id="painel-origem" aria-labelledby="aba-origem" tabindex="-1">
           <div class="panel__media"><img src="assets/img/Historia/Valmir_Linha.jpeg" alt="Origem seu Valmir"></div>
           <p class="panel__label"><span>Origem</span></p>
@@ -244,24 +238,24 @@
 
           </p>
           <div class="panel__actions">
-            <button class="btn-outline" type="button" data-proximo>Próximo tópico <span aria-hidden="true"></span></button>
+            <button class="btn-outline" type="button" data-proximo>Próximo tópico <span aria-hidden="true">›</span></button>
           </div>
         </article>
-        <!-- ETAPA 2: Segregação. Foto: troque <div class="placeholder">Foto</div> por <img src="assets/img/Historia/Suspensao (2).JPG" alt="descrição"> -->
+        <!-- ETAPA 2 -->
         <article class="panel" role="tabpanel" id="painel-segregacao" aria-labelledby="aba-segregacao" tabindex="-1">
-          <div class="panel__media"><img src="assets/img/Historia/Suspensao (2).JPG" alt="Suspensão do festival"></div>
+          <div class="panel__media"><img src="assets/img/Historia/Suspensao2.JPG" alt="Suspensão do festival"></div>
           <p class="panel__label"><span>Suspensão</span></p>
           <h3 class="panel__title"> Interrupção do festival</h3>
           <p class="panel__text">
-            A primeira suspensão ocorreu em 2012 na gestão de valmir monteiro, após uma decisão judicial sobre depósito de valores referentes a valores a reforma do matadouro de lagarto. 
-          Durante os anos de 2020 e 2021, houve a suspensão de grandes eventos por causa da pandemia de COVID-19, com o retorno do evento em 2022 após a liberação de grandes eventos.
-          Em 2026, o Tribunal de Conta do Estado de Sergipe, por meio de uma decisão cautelar, suspendeu os contratos e as despesas devido ao custo elevado para a realização do evento. Com a suspensão de contrato que excedesse o valor de 400 mil por atração. Mesmo com a suspensão desses contratos, o evento ocorreu, mas sem grandes atrações e sem grande estímulo da população lagartense em participar do evento.
+            A primeira suspensão ocorreu em 2012, na gestão de Valmir Monteiro, após uma decisão judicial sobre o depósito de valores referentes à reforma do matadouro de Lagarto.
+          Durante os anos de 2020 e 2021, houve a suspensão de grandes eventos por causa da pandemia de COVID-19, com o retorno do festival em 2022, após a liberação dos grandes eventos.
+          Em 2026, o Tribunal de Contas do Estado de Sergipe, por meio de uma decisão cautelar, suspendeu os contratos e as despesas devido ao custo elevado para a realização do evento, vetando contratos que excedessem R$ 400 mil por atração. Mesmo com essa suspensão, o evento ocorreu, mas sem grandes atrações e sem grande estímulo da população lagartense em participar.
           </p>
           <div class="panel__actions">
-            <button class="btn-outline" type="button" data-proximo>Próximo tópico <span aria-hidden="true"></span></button>
+            <button class="btn-outline" type="button" data-proximo>Próximo tópico <span aria-hidden="true">›</span></button>
           </div>
         </article>
-        <!-- ETAPA 3: Local. Foto: troque <div class="placeholder">Foto</div> por <img src="assets/img/local.jpg" alt="descrição"> -->
+        <!-- ETAPA 3 -->
         <article class="panel" role="tabpanel" id="painel-local" aria-labelledby="aba-local" tabindex="-1">
           <div class="panel__media"><img src="assets/img/Historia/Local.jpeg" alt="Local do festival"></div>
           <p class="panel__label"><span>Local</span></p>
@@ -280,7 +274,7 @@
             <button class="btn-outline" type="button" data-proximo>Próximo tópico <span aria-hidden="true">›</span></button>
           </div>
         </article>
-        <!-- ETAPA 4: Tradição. Foto: troque <div class="placeholder">Foto</div> por <img src="assets/img/Historia/Descaracterizacao.jpeg" alt="descrição"> -->
+        <!-- ETAPA 4 -->
         <article class="panel" role="tabpanel" id="painel-tradicao" aria-labelledby="aba-tradicao" tabindex="-1">
           <div class="panel__media"><img src="assets/img/Historia/Descaracterizacao.jpeg" alt="Descaracterização"></div>
           <p class="panel__label"><span>Ampliação e Perda de Identidade</span></p>
@@ -292,9 +286,9 @@
             atrações musicais de projeção nacional, atraindo milhares de visitantes todos os anos.
             No entanto, essa expansão mudou profundamente a identidade da celebração. Ao deslocar-se 
             do espaço da feira livre e priorizar o entretenimento de massa, a festividade afastou-se de sua 
-            vocação original idealizada por Seu Walmir. Hoje, o modelo de megaevento comercial se 
+            vocação original idealizada por Seu Valmir. Hoje, o modelo de megaevento comercial se 
             sobrepõe à cadeia produtiva da mandioca, fazendo com que o agricultor, as casas de farinha e a 
-            cultura popular percam o protagonismo que deram origem à festa.
+            cultura popular percam o protagonismo que deu origem à festa.
           </p>
           <div class="panel__actions">
             <button class="btn-outline" type="button" data-proximo>Voltar ao início <span aria-hidden="true">›</span></button>
@@ -322,7 +316,6 @@
          Para adicionar: copie um bloco inteiro. Para tirar: apague o bloco.
          Cada card tem: foto, título (feira__titulo), descrição (feira__desc), legenda da foto (feira__foto)
          e, opcionalmente, a fonte (feira__fonte). Apague a linha que não quiser usar.
-         Foto: troque <div class="placeholder">Foto</div> por <img src="assets/img/feira1.jpg" alt="descrição">
          Autoplay: data-autoplay="5000" (ms). Use "0" para desligar a passagem automática. -->
     <section class="section section--feira" id="galeria">
       <div class="section__inner">
@@ -342,8 +335,7 @@
             <figcaption class="feira__legenda">
               <h3 class="feira__titulo">Beiju e Massa Puba</h3>
               <p class="feira__desc">Produzidos a partir da mandioca ralada, prensada e fermentada nas casas de farinha da região, o beiju e a massa puba carregam o saber-fazer transmitido entre gerações de agricultores lagartenses. Presentes semanalmente na feira livre, esses alimentos raramente integram a oferta gastronômica do circuito moderno do festival, onde o turista encontra majoritariamente lanches rápidos e bebidas industrializadas.</p>
-              <!-- Legenda da foto: troque [Ano] pelo ano da foto. -->
-              <p class="feira__foto">[Ano] — Beiju artesanal e massa puba comercializados nas bancas da feira livre de Lagarto.</p>
+              <p class="feira__foto">Beiju artesanal e massa puba comercializados nas bancas da feira livre de Lagarto.</p>
               <p class="feira__fonte">Fonte: Acervo Prof.ª Rosana Rocha Siqueira</p>
             </figcaption>
           </figure>
@@ -353,8 +345,7 @@
             <figcaption class="feira__legenda">
               <h3 class="feira__titulo">Pé-de-Moleque na Folha de Bananeira</h3>
               <p class="feira__desc">Assado tradicionalmente envolto na folha de bananeira, o pé-de-moleque feito com massa de mandioca, coco e especiarias é um dos maiores símbolos da culinária junina sergipana. Apesar de carregar a identidade histórica do período festivo, a iguaria quase não é encontrada nos pontos de venda oficiais do evento contemporâneo, permanecendo viva graças aos feirantes tradicionais.</p>
-              <!-- Legenda da foto: troque [Ano] pelo ano da foto. -->
-              <p class="feira__foto">[Ano] — Pé-de-moleque tradicional preparado artesanalmente para a feira municipal.</p>
+              <p class="feira__foto">Pé-de-moleque tradicional preparado artesanalmente para a feira municipal.</p>
               <p class="feira__fonte">Fonte: Acervo Prof.ª Rosana Rocha Siqueira</p>
             </figcaption>
           </figure>
@@ -364,8 +355,7 @@
             <figcaption class="feira__legenda">
               <h3 class="feira__titulo">Bolos de Puba, Macaxeira e Farinha</h3>
               <p class="feira__desc">A diversidade de bolos de puba, macaxeira cozida e diferentes tipos de farinha expostos no mercado municipal revela a riqueza econômica e alimentar da raiz no Centro-Sul sergipano. O contraste entre a fartura dessas bancas durante o dia e a ausência desses produtos na festa noturna evidencia o distanciamento entre o evento atual e a cultura que lhe deu nome.</p>
-              <!-- Legenda da foto: troque [Ano] pelo ano da foto. -->
-              <p class="feira__foto">[Ano] — Variedade de derivados da mandioca na feira de Lagarto, ausentes no circuito turístico dos shows.</p>
+              <p class="feira__foto">Variedade de derivados da mandioca na feira de Lagarto, ausentes no circuito turístico dos shows.</p>
               <p class="feira__fonte">Fonte: Acervo Prof.ª Rosana Rocha Siqueira</p>
             </figcaption>
           </figure>
@@ -375,8 +365,7 @@
             <figcaption class="feira__legenda">
               <h3 class="feira__titulo">Maniçoba e a Maniva</h3>
               <p class="feira__desc">Preparada a partir das folhas da mandioca moídas e cozidas lentamente por dias com carnes e temperos regionais, a maniçoba é um dos maiores símbolos da culinária de Lagarto e de Sergipe. A receita preserva o saber popular de aproveitar a planta por inteiro, mantendo viva uma tradição passada entre gerações.</p>
-              <!-- Legenda da foto: troque [Ano] pelo ano da foto. -->
-              <p class="feira__foto">2019 — A maniçoba, preserva a tradição culinária regional.</p>
+              <p class="feira__foto">2019 — A maniçoba preserva a tradição culinária regional.</p>
               <p class="feira__fonte">Fonte: Maniçoba, a feijoada sem feijão - Estadão</p>
             </figcaption>
           </figure>
@@ -386,9 +375,8 @@
             <figcaption class="feira__legenda">
               <h3 class="feira__titulo">Sequilhos de Goma</h3>
               <p class="feira__desc">Preparados artesanalmente com a goma extraída da mandioca, leite de coco e manteiga, os sequilhos são assados até ganharem textura leve que derrete na boca. Muito presentes nas casas de farinha e comunidades rurais de Lagarto, carregam a simplicidade e o afeto da confeitaria tradicional sergipana passada entre gerações.</p>
-              <!-- Legenda da foto: troque [Ano] pelo ano da foto. -->
               <p class="feira__foto">2026 — Os sequilhos de goma, uma delícia da culinária sergipana.</p>
-              <p class="feira__fonte">Fonte:  Biscoito de goma - Wikipédia, a enciclopédia livre</p>
+              <p class="feira__fonte">Fonte: Biscoito de goma - Wikipédia, a enciclopédia livre</p>
             </figcaption>
           </figure>
 
@@ -430,8 +418,7 @@
     </section>
 
     <!-- ===================== PRAÇA ===================== -->
-    <!-- Ordem: título + 2 fotos (crédito Gustavo) + texto, "Mais festividades" (2 fotos + vídeo) e Localização.
-         Fotos: troque <div class="placeholder">Foto</div> por <img src="assets/img/Praca/arquivo.jpg" alt="descrição">
+    <!-- Ordem: título + 2 fotos + texto, "A Feira" (texto + 3 fotos), "Mais festividades" (2 fotos + vídeo) e Localização.
          Crédito: edite o texto de <p class="praca__credito">. Para tirar o crédito, apague a linha. -->
     <section class="section section--praca" id="praca">
       <div class="section__inner">
@@ -441,11 +428,11 @@
         <!-- 2 fotos principais -->
         <div class="praca__fotos">
           <figure class="praca__foto">
-            <div class="praca__media"><img src="assets/img/Local/praca1.jpeg" alt="Foto 1"></div>
+            <div class="praca__media"><img src="assets/img/Local/praca1.jpeg" alt="Praça do Tanque Grande, em Lagarto"></div>
             <figcaption class="praca__credito">Foto: Gustavo dos Anjos, 2026</figcaption>
           </figure>
           <figure class="praca__foto">
-            <div class="praca__media"><img src="assets/img/Local/praca2.jpeg" alt="Foto 2"></div>
+            <div class="praca__media"><img src="assets/img/Local/praca2.jpeg" alt="Movimento na Praça do Tanque Grande"></div>
             <figcaption class="praca__credito">Foto: Gustavo dos Anjos, 2026</figcaption>
           </figure>
         </div>
@@ -471,15 +458,15 @@
           <div class="praca__mosaico">
             <figure class="praca__foto praca__mosaico-1">
               <div class="praca__media"><img src="assets/img/Feira/Feira.jpg" alt="Feira livre no Mercado Municipal de Lagarto"></div>
-              <figcaption class="praca__credito">Foto:  Prof.ª Rosana Rocha Siqueira, 2022</figcaption>
+              <figcaption class="praca__credito">Foto: Prof.ª Rosana Rocha Siqueira, 2022</figcaption>
             </figure>
             <figure class="praca__foto praca__mosaico-2">
               <div class="praca__media"><img src="assets/img/Feira/Feira2.jpg" alt="Bancas da feira de Lagarto"></div>
-              <figcaption class="praca__credito">Foto:  Prof.ª Rosana Rocha Siqueira, 2022</figcaption>
+              <figcaption class="praca__credito">Foto: Prof.ª Rosana Rocha Siqueira, 2022</figcaption>
             </figure>
             <figure class="praca__foto praca__mosaico-3">
               <div class="praca__media"><img src="assets/img/Feira/Feira3.jpg" alt="Produtos da feira de Lagarto"></div>
-              <figcaption class="praca__credito">Foto:  Prof.ª Rosana Rocha Siqueira, 2022</figcaption>
+              <figcaption class="praca__credito">Foto: Prof.ª Rosana Rocha Siqueira, 2022</figcaption>
             </figure>
           </div>
         </div>
@@ -491,19 +478,19 @@
           <article class="praca__card">
             <h4>Circos itinerantes</h4>
             <p>Ao longo do ano, o espaço recebe temporadas de circos itinerantes, com espetáculos que reúnem famílias inteiras.</p>
-            <div class="praca__media"><img src="assets/img/Local/circo.png" alt="Circo"></div>
-            <p class="praca__credito">Foto:  Prof.ª Rosana Rocha Siqueira, 2023</p>
+            <div class="praca__media"><img src="assets/img/Local/circo.png" alt="Circo itinerante na praça"></div>
+            <p class="praca__credito">Foto: Prof.ª Rosana Rocha Siqueira, 2023</p>
           </article>
 
           <article class="praca__card">
             <h4>Festividade</h4>
             <p>Shows, grandes atrações musicais e noites de muita animação que reúnem moradores e visitantes em uma das maiores festas de Lagarto.</p>
-            <div class="praca__media"><img src="assets/img/Local/Festa.jpeg" alt="Festa"></div>
+            <div class="praca__media"><img src="assets/img/Local/Festa.jpeg" alt="Festa na Praça do Tanque Grande"></div>
             <p class="praca__credito">Foto: Luis Antônio, 2025</p>
           </article>
 
           <!-- VÍDEO LOCAL: toca sozinho, sem som, em loop e sem nenhum botão.
-               Coloque o arquivo em assets/video/praca.mp4 (ou troque o src abaixo).
+               O arquivo fica em assets/Video/Festa_vid.mp4 (ou troque o src abaixo).
                data-formato="vertical" = vídeo de celular. Apague para vídeo horizontal. -->
           <article class="praca__card praca__card--video">
             <div class="praca__card-texto">
@@ -543,7 +530,7 @@
       <div class="section__inner">
 
         <!-- TOPO: título, texto e imagem da mandioca recortada em 3 folhas.
-             Troque a foto em assets/img/Sobre/mandioca.jpg (qualquer tamanho, ela se ajusta). -->
+             Foto das folhas: veja --sobre-foto em css/sobre.css (qualquer tamanho, ela se ajusta). -->
         <div class="sobre__topo">
           <div class="sobre__texto">
             <svg class="sobre__orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C9 4 4 10 4 16c0 1.5.4 2.8 1 4 1.200-5 5-9 11-11-4.500 3-8 7-9 12 1 .5 2 .8 3 .8 6 0 10-6 10-17.800z"/></svg>
@@ -554,7 +541,7 @@
             <p>Mais do que um evento, o festival representa a união entre tradição e comunidade, preservando nossas raízes e valorizando aquilo que torna Lagarto único.</p>
           </div>
 
-          <div class="sobre__folhas" role="img" aria-label="Mandioca">
+          <div class="sobre__folhas" data-parallax role="img" aria-label="Mandioca">
             <div class="sobre__folha sobre__folha--1"></div>
             <div class="sobre__folha sobre__folha--2"></div>
             <div class="sobre__folha sobre__folha--3"></div>
@@ -570,8 +557,8 @@
             <div class="equipe__foto"><img src="assets/img/Integrantes/JimmyIT1.jpeg" alt="Foto de Jimmy Henrique Santana Santos" loading="lazy"></div>
             <div class="equipe__info">
               <h4>Jimmy Henrique Santana Santos</h4>
-              <p>Fotografia</p>
-              <p>Responsável por registrar os momentos, os detalhes e a atmosfera do festival, transformando cada experiência em lembranças através da fotografia.</p>
+              <p class="equipe__funcao">Fotografia</p>
+              <p class="equipe__bio">Responsável por registrar os momentos, os detalhes e a atmosfera do festival, transformando cada experiência em lembranças através da fotografia.</p>
               <svg class="equipe__folha" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C9 4 4 10 4 16c0 1.5.4 2.8 1 4 1.200-5 5-9 11-11-4.500 3-8 7-9 12 1 .5 2 .8 3 .8 6 0 10-6 10-17.800z"/></svg>
             </div>
           </article>
@@ -580,8 +567,8 @@
             <div class="equipe__foto"><img src="assets/img/Integrantes/GustavoIT2.jpeg" alt="Foto de Gustavo dos Anjos Menezes" loading="lazy"></div>
             <div class="equipe__info">
               <h4>Gustavo dos Anjos Menezes</h4>
-              <p>Gerência</p>
-              <p>Responsável pela organização e coordenação do projeto, acompanhando o planejamento e garantindo que cada etapa seja realizada da melhor forma.</p>
+              <p class="equipe__funcao">Gerência</p>
+              <p class="equipe__bio">Responsável pela organização e coordenação do projeto, acompanhando o planejamento e garantindo que cada etapa seja realizada da melhor forma.</p>
               <svg class="equipe__folha" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C9 4 4 10 4 16c0 1.5.4 2.8 1 4 1.200-5 5-9 11-11-4.500 3-8 7-9 12 1 .5 2 .8 3 .8 6 0 10-6 10-17.800z"/></svg>
             </div>
           </article>
@@ -590,29 +577,29 @@
             <div class="equipe__foto"><img src="assets/img/Integrantes/MateusIT3.jpeg" alt="Foto de Mateus Anselmo Rodrigues do Nascimento" loading="lazy"></div>
             <div class="equipe__info">
               <h4>Mateus Anselmo Rodrigues do Nascimento</h4>
-              <p>Desenvolvimento Web</p>
-              <p>Responsável pela criação e desenvolvimento do site, transformando as ideias do projeto em uma experiência digital funcional, intuitiva e visualmente agradável.</p>
+              <p class="equipe__funcao">Desenvolvimento Web</p>
+              <p class="equipe__bio">Responsável pela criação e desenvolvimento do site, transformando as ideias do projeto em uma experiência digital funcional, intuitiva e visualmente agradável.</p>
               
               <svg class="equipe__folha" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C9 4 4 10 4 16c0 1.5.4 2.8 1 4 1.200-5 5-9 11-11-4.500 3-8 7-9 12 1 .5 2 .8 3 .8 6 0 10-6 10-17.800z"/></svg>
             </div>
           </article>
 
           <article class="equipe__card">
-            <div class="equipe__foto"><img src="assets/img/Integrantes/JamissonIT4.jpeg" alt="Foto de Jamisson Silva" loading="lazy"></div>
+            <div class="equipe__foto"><img src="assets/img/Integrantes/JamissonIT4.jpeg" alt="Foto de Jamisson Filipe Batista de Souza" loading="lazy"></div>
             <div class="equipe__info">
-              <h4>Jamisson Felipe Chagas Carvalho</h4>
-              <p>Design</p>
-              <p>Responsável pela identidade visual e pelos elementos gráficos do projeto, contribuindo para uma apresentação criativa, harmoniosa e alinhada à temática do festival.</p>
+              <h4>Jamisson Filipe Batista de Souza</h4>
+              <p class="equipe__funcao">Design</p>
+              <p class="equipe__bio">Responsável pela identidade visual e pelos elementos gráficos do projeto, contribuindo para uma apresentação criativa, harmoniosa e alinhada à temática do festival.</p>
               <svg class="equipe__folha" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C9 4 4 10 4 16c0 1.5.4 2.8 1 4 1.200-5 5-9 11-11-4.500 3-8 7-9 12 1 .5 2 .8 3 .8 6 0 10-6 10-17.800z"/></svg>
             </div>
           </article>
 
           <article class="equipe__card">
-            <div class="equipe__foto"><img src="assets/img/Integrantes/JoaoIT5.jpeg" alt="Foto de João Vitor" loading="lazy"></div>
+            <div class="equipe__foto"><img src="assets/img/Integrantes/JoaoIT5.jpeg" alt="Foto de João Vitor Oliveira Santos" loading="lazy"></div>
             <div class="equipe__info">
               <h4>João Vitor Oliveira Santos</h4>
-              <p>Pesquisador</p>
-              <p>Responsável por investigar e documentar a história do festival, reunindo informações, relatos e registros que enriquecem o conteúdo do projeto.</p>
+              <p class="equipe__funcao">Pesquisador</p>
+              <p class="equipe__bio">Responsável por investigar e documentar a história do festival, reunindo informações, relatos e registros que enriquecem o conteúdo do projeto.</p>
               <svg class="equipe__folha" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C9 4 4 10 4 16c0 1.5.4 2.8 1 4 1.200-5 5-9 11-11-4.500 3-8 7-9 12 1 .5 2 .8 3 .8 6 0 10-6 10-17.800z"/></svg>
             </div>
           </article>
@@ -635,7 +622,7 @@
       <div class="section__inner">
         <h2 class="section__title">Política de Privacidade</h2>
         <p class="lgpd__sub">e Adequação à LGPD</p>
-        <p class="lgpd__data">Última atualização: Novembro de 2026</p>
+        <p class="lgpd__data">Última atualização: Dezembro de 2026</p>
 
         <div class="lgpd">
           <nav class="lgpd__index" aria-label="Índice da política de privacidade">
@@ -733,7 +720,7 @@
           <li><a href="#linha-do-tempo">Linha do Tempo</a></li>
           <li><a href="#historia">História</a></li>
           <li><a href="#galeria">Sabores</a></li>
-          <li><a href="#praca">Praça</a></li>
+          <li><a href="#praca">O Palco</a></li>
           <li><a href="#quem-somos">Sobre nós</a></li>
           <li><a href="#lgpd">LGPD</a></li>
         </ul>
@@ -759,5 +746,6 @@
   <script src="js/feira.js"></script>
   <script src="js/praca.js"></script>
   <script src="js/lgpd.js"></script>
+  <script src="js/sobre.js"></script>
 </body>
 </html>

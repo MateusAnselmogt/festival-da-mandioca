@@ -1,0 +1,75 @@
+/* ===== ANIMAÇÕES E INTERAÇÕES DO SITE TODO =====
+   A entrada ao rolar é controlada por js/animacoes.js (classe .reveal -> .is-visible).
+   Ajuste tempo e distância nas variáveis abaixo. */
+:root {
+  --anim-tempo: 0.7s;
+  --anim-distancia: 26px;
+}
+
+/* ---------- Entrada ao rolar ---------- */
+.js-rv .reveal {
+  opacity: 0;
+  transform: translateY(var(--anim-distancia));
+  transition: opacity var(--anim-tempo) ease, transform var(--anim-tempo) ease;
+  transition-delay: var(--atraso, 0s);
+}
+.js-rv .reveal--fade { transform: none; }
+.js-rv .reveal.is-visible { opacity: 1; transform: none; }
+
+/* depois de aparecer, devolve a transição rápida dos efeitos de hover */
+.js-rv .reveal.is-visible { transition-delay: 0s; }
+
+/* ---------- Títulos: barrinha que cresce embaixo ---------- */
+.section__title:not(.praca__linha)::after {
+  content: ""; display: block; width: 72px; height: 3px; margin: 14px auto 0; border-radius: 3px;
+  background: linear-gradient(90deg, transparent, var(--cor-destaque), transparent);
+  transform: scaleX(0); transition: transform 1s ease .35s;
+}
+.section__title.is-visible::after,
+html:not(.js-rv) .section__title::after { transform: scaleX(1); }
+
+/* ---------- Cards com brilho que passa e leve subida no hover ---------- */
+.praca__card, .praca__local {
+  position: relative; overflow: hidden;
+  transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease, background-color .35s ease, opacity var(--anim-tempo) ease;
+}
+.praca__card::before, .praca__local::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(120deg, transparent 30%, rgba(185,212,166,.12) 50%, transparent 70%);
+  transform: translateX(-120%); transition: transform .8s ease;
+}
+.praca__card:hover, .praca__local:hover {
+  transform: translateY(-5px); border-color: rgba(185,212,166,.5); box-shadow: 0 18px 36px rgba(0,0,0,.35);
+}
+.praca__card:hover::before, .praca__local:hover::before { transform: translateX(120%); }
+
+/* ---------- Fotos: zoom suave ---------- */
+.praca__foto, .praca__card .praca__media { overflow: hidden; }
+.praca__foto img, .praca__card .praca__media img { transition: transform .7s ease; }
+.praca__foto:hover img, .praca__card:hover .praca__media img { transform: scale(1.06); }
+
+/* ---------- Etapas da História ---------- */
+.history__steps .step { transition: background .4s, transform .3s ease; }
+.history__steps .step:hover { transform: translateX(6px); }
+
+/* ---------- Botões ---------- */
+.btn-solid, .btn-outline { transition: transform .25s ease, box-shadow .25s ease, background-color .25s, color .25s; }
+.btn-solid:hover, .btn-outline:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(0,0,0,.35); }
+.btn-outline span[aria-hidden] { transition: transform .25s ease; }
+.btn-outline:hover span[aria-hidden] { transform: translateX(5px); }
+
+/* ---------- Flor do divisor (Sabores) balança ---------- */
+.feira__divisor { display: block; animation: divisor-balanca 4s ease-in-out infinite; }
+@keyframes divisor-balanca { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+
+/* ---------- Rodapé: links andam um pouco ---------- */
+.rodape__col a { transition: transform .25s ease, color .2s, opacity .2s; }
+.rodape__col a:hover { transform: translateX(5px); }
+
+/* ---------- Menu: tooltip de leve elevação ---------- */
+.menu .pill:hover { transform: translateY(-1px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .js-rv .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { animation: none !important; }
+}

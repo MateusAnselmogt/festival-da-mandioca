@@ -1,23 +1,9 @@
-/* Sobre Nós: aparece suavemente ao rolar e as folhas acompanham o mouse.
-   Se o JavaScript falhar, tudo continua visível (a classe .js-ok só entra se este arquivo rodar). */
+/* Sobre Nós: as folhas acompanham o mouse. (A entrada suave ao rolar está em js/animacoes.js) */
 (function () {
   var sec = document.getElementById('quem-somos');
   if (!sec) return;
 
-  var itens = sec.querySelectorAll('.sobre__texto, .sobre__folhas, .sobre__equipe-titulo, .sobre__equipe-sub, .equipe__card, .sobre__faixa');
   var parado = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if ('IntersectionObserver' in window && !parado) {
-    sec.classList.add('js-ok');
-    itens.forEach(function (el, i) {
-      el.classList.add('reveal');
-      if (el.classList.contains('equipe__card')) el.style.setProperty('--atraso', (i % 2) * 0.12 + 's');
-    });
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } });
-    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-    itens.forEach(function (el) { io.observe(el); });
-  }
 
   /* parallax leve das folhas com o mouse (só em telas com mouse) */
   var folhas = sec.querySelector('[data-parallax]');

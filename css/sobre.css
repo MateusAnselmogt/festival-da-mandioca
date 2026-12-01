@@ -56,9 +56,6 @@
 }
 
 /* ===== INTERAÇÕES E MOVIMENTO ===== */
-/* entrada suave ao rolar (o sobre.js adiciona .is-visible) */
-.sobre.js-ok .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; transition-delay: var(--atraso, 0s); }
-.sobre.js-ok .reveal.is-visible { opacity: 1; transform: none; }
 
 /* folhas: flutuam devagar e acompanham o mouse */
 .sobre__folha { transition: transform .4s ease, box-shadow .4s ease; box-shadow: 0 18px 40px rgba(0,0,0,.35); will-change: transform; }
@@ -75,8 +72,8 @@
 /* título com sublinhado que cresce */
 .sobre__titulo { position: relative; display: inline-block; }
 .sobre__titulo::after { content: ""; position: absolute; left: 0; bottom: -6px; height: 3px; width: 0; border-radius: 3px; background: linear-gradient(90deg, var(--cor-destaque), transparent); transition: width 1s ease .4s; }
-.sobre.js-ok .sobre__texto.is-visible .sobre__titulo::after,
-.sobre:not(.js-ok) .sobre__titulo::after { width: 100%; }
+.js-rv .sobre__texto.is-visible .sobre__titulo::after,
+html:not(.js-rv) .sobre__titulo::after { width: 100%; }
 .sobre__ifs { display: inline-block; padding: 5px 14px; border: 1px solid rgba(185,212,166,.35); border-radius: 999px; background: rgba(185,212,166,.08); }
 
 /* botão com seta que anda */
@@ -100,6 +97,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .sobre *, .sobre *::before, .sobre *::after { animation: none !important; transition: none !important; }
-  .sobre.js-ok .reveal { opacity: 1; transform: none; }
+  .js-rv .reveal { opacity: 1; transform: none; }
 }
 .sobre__orn { display: block; }

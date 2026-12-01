@@ -118,6 +118,21 @@ h3.praca__linha {
 .praca__mapa { position: relative; width: 100%; min-width: 0; aspect-ratio: 16 / 10; min-height: 260px; overflow: hidden; border-radius: 16px; background: var(--cor-fundo-escuro); }
 .praca__mapa iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
+/* ---------- A Feira: texto + mosaico de 3 fotos ---------- */
+.praca__feira { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.praca__feira-texto p { margin: 0 0 18px; font-size: 1.05rem; line-height: 1.8; opacity: 0.93; }
+.praca__feira-texto p:first-child::first-line { color: var(--cor-destaque); font-weight: 600; }
+.praca__mosaico {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 14px; aspect-ratio: 4 / 3;                      /* formato do conjunto de fotos */
+}
+.praca__mosaico .praca__foto { display: flex; border-radius: 16px; }
+.praca__mosaico .praca__media { flex: 1; aspect-ratio: auto; }
+.praca__mosaico-1 { grid-row: 1 / span 2; }
+@media (max-width: 720px) {
+  .praca__feira { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* ---------- Tablet e celular ---------- */
 @media (max-width: 720px) {
   .praca__cards { grid-template-columns: minmax(0, 1fr); }

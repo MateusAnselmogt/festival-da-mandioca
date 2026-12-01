@@ -6,7 +6,7 @@
   <title>Lagarto em Movimento</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/tema.css">
@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="css/feira.css">
   <link rel="stylesheet" href="css/praca.css">
   <link rel="stylesheet" href="css/lgpd.css">
+  <link rel="stylesheet" href="css/sobre.css">
 </head>
 <body>
 
@@ -461,22 +462,19 @@
             <p class="praca__credito">Foto: Luis Antônio, 2025</p>
           </article>
 
-          <article class="praca__card">
-            <h4>A praça em movimento</h4>
-            <p>Um pouco da energia, das luzes e da música que tomam a Praça Tanque Grande nos dias de festa.</p>
-            <!-- VÍDEO (YouTube): troque ID_DO_VIDEO pelo código do vídeo (veja js/praca.js).
-                 Capa opcional: data-capa="assets/img/Praca/capa-video.jpg"
-                 Para usar um arquivo MP4 em vez do YouTube, troque este <div> por:
-                 <video class="praca__video" src="assets/video/praca.mp4" controls preload="metadata" playsinline poster="assets/img/Praca/capa-video.jpg"></video> -->
-            <div class="praca__video" data-youtube="U3MbAMR8cPE" data-titulo="Vídeo: a Praça do Tanque Grande em movimento">
-              <button class="praca__play" type="button" aria-label="Reproduzir vídeo">
-                <span class="praca__play-icone" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"></path></svg>
-                </span>
-                <span class="praca__play-texto">Reproduzir vídeo</span>
-              </button>
+          <!-- VÍDEO LOCAL: toca sozinho, sem som, em loop e sem nenhum botão.
+               Coloque o arquivo em assets/video/praca.mp4 (ou troque o src abaixo).
+               data-formato="vertical" = vídeo de celular. Apague para vídeo horizontal. -->
+          <article class="praca__card praca__card--video">
+            <div class="praca__card-texto">
+              <h4>A praça em movimento</h4>
+              <p>Um pouco da energia, das luzes e da música que tomam a Praça Tanque Grande nos dias de festa.</p>
+              <p class="praca__credito">Vídeo: Jimmy Henrique, 2021</p>
             </div>
-            <p class="praca__credito">Vídeo: Jimmy Henrique, 2021</p>
+            <div class="praca__video" data-formato="vertical">
+              <video src="assets/Video/Festa_vid.mp4" autoplay muted loop playsinline preload="auto"
+                     disablepictureinpicture disableremoteplayback tabindex="-1" aria-label="Vídeo: a Praça do Tanque Grande em movimento"></video>
+            </div>
           </article>
 
         </div>
@@ -501,69 +499,90 @@
     </section>
 
     <!-- ===================== QUEM SOMOS ===================== -->
-    <section class="section section--alt" id="quem-somos">
+    <section class="section section--alt sobre" id="quem-somos">
       <div class="section__inner">
-        <h2 class="section__title">Quem somos</h2>
 
-        <!-- APRESENTAÇÃO: foto do grupo + descrição.
-             Para usar a foto: troque o <div class="placeholder"> por
-             <img src="img/grupo.jpg" alt="Foto do grupo organizador">
-             Se não quiser a foto do grupo, apague o <figure> e o texto ocupa a largura toda. -->
+        <!-- TOPO: título, texto e imagem da mandioca recortada em 3 folhas.
+             Troque a foto em assets/img/Sobre/mandioca.jpg (qualquer tamanho, ela se ajusta). -->
+        <div class="sobre__topo">
+          <div class="sobre__texto">
+            <svg class="sobre__orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C9 4 4 10 4 16c0 1.5.4 2.8 1 4 1.200-5 5-9 11-11-4.500 3-8 7-9 12 1 .5 2 .8 3 .8 6 0 10-6 10-17.800z"/></svg>
+            <h2 class="sobre__titulo">Sobre Nós</h2>
+            <p class="sobre__sub">Um projeto feito por pessoas, para toda a nossa cidade!</p>
+            <p>O Festival da Mandioca é uma celebração da cultura, das tradições e da identidade do povo lagartense. Nosso propósito é valorizar a mandioca, um elemento tão presente na história e na vida da nossa região, reunindo pessoas, sabores, música e manifestações culturais em um espaço de celebração.</p>
+            <p>Mais do que um evento, o festival representa a união entre tradição e comunidade, preservando nossas raízes e valorizando aquilo que torna Lagarto único.</p>
+          </div>
 
-
-          <div class="about__text">
-            <p class="section__text">
-              O Festival da Mandioca é uma celebração da cultura, das tradições e da identidade do povo lagartense. Nosso propósito é valorizar a mandioca, um elemento tão presente na história e na vida da nossa região, reunindo pessoas, sabores, música e manifestações culturais em um espaço de celebração.
-
-              Mais do que um evento, o festival representa a união entre tradição e comunidade, preservando nossas raízes e valorizando aquilo que torna Lagarto único.
-            </p>
+          <div class="sobre__folhas" role="img" aria-label="Mandioca">
+            <div class="sobre__folha sobre__folha--1"></div>
+            <div class="sobre__folha sobre__folha--2"></div>
+            <div class="sobre__folha sobre__folha--3"></div>
           </div>
         </div>
 
-        <!-- ORGANIZADORES: um <article class="member"> por pessoa.
-             Para adicionar alguém: copie um bloco inteiro. Para tirar: apague o bloco.
-             Foto: troque o <div class="placeholder"> por
-             <img src="img/nome.jpg" alt="Foto de Nome do organizador"> -->
-        <h3 class="team__title">Organizadores</h3>
-        <div class="team">
+        <!-- EQUIPE: um <article class="equipe__card"> por pessoa (copie/apague blocos). -->
+        <h3 class="sobre__equipe-titulo"><span>Nossa Equipe</span></h3>
+        <p class="sobre__equipe-sub">Um time unido para documentar e divulgar o Festival!</p>
 
-          <article class="member">
-           <img src="assets/img/Integrantes/JimmyIT1.jpeg" alt="Foto de Jimmy">
-            <h4 class="member__name">Jimmy Henrique Santana Santos</h4>
-            <p class="member__role">Fotografia</p>
-            <p class="member__bio">Descrição curta sobre a pessoa e o que ela fez no evento.</p>
+        <div class="equipe">
+          <article class="equipe__card">
+            <div class="equipe__foto"><img src="assets/img/Integrantes/JimmyIT1.jpeg" alt="Foto de Jimmy Henrique Santana Santos" loading="lazy"></div>
+            <div class="equipe__info">
+              <h4>Jimmy Henrique Santana Santos</h4>
+              <p>Fotografia</p>
+              <p>Responsável por registrar os momentos, os detalhes e a atmosfera do festival, transformando cada experiência em lembranças através da fotografia.</p>
+              <svg class="equipe__folha" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C9 4 4 10 4 16c0 1.5.4 2.8 1 4 1.200-5 5-9 11-11-4.500 3-8 7-9 12 1 .5 2 .8 3 .8 6 0 10-6 10-17.800z"/></svg>
+            </div>
           </article>
 
-          <article class="member">
-            <img src="assets/img/Integrantes/GustavoIT2.jpeg" alt="Foto de Gustavo">
-            <h4 class="member__name">Gustavo dos Anjos Menezes</h4>
-            <p class="member__role">Gerência</p>
-            <p class="member__bio">Descrição curta sobre a pessoa e o que ela fez no evento.</p>
+          <article class="equipe__card">
+            <div class="equipe__foto"><img src="assets/img/Integrantes/GustavoIT2.jpeg" alt="Foto de Gustavo dos Anjos Menezes" loading="lazy"></div>
+            <div class="equipe__info">
+              <h4>Gustavo dos Anjos Menezes</h4>
+              <p>Gerência</p>
+              <p>Responsável pela organização e coordenação do projeto, acompanhando o planejamento e garantindo que cada etapa seja realizada da melhor forma.</p>
+              <svg class="equipe__folha" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C9 4 4 10 4 16c0 1.5.4 2.8 1 4 1.200-5 5-9 11-11-4.500 3-8 7-9 12 1 .5 2 .8 3 .8 6 0 10-6 10-17.800z"/></svg>
+            </div>
           </article>
 
-
-          <article class="member">
-            <img src="assets/img/Integrantes/MateusIT3.jpeg" alt="Foto de Mateus">
-            <h4 class="member__name">Mateus Anselmo Rodrigues do Nascimento</h4>
-            <p class="member__role">Desenvolvimento Web</p>
-            <p class="member__bio">Descrição curta sobre a pessoa e o que ela fez no evento.</p>
+          <article class="equipe__card">
+            <div class="equipe__foto"><img src="assets/img/Integrantes/MateusIT3.jpeg" alt="Foto de Mateus Anselmo Rodrigues do Nascimento" loading="lazy"></div>
+            <div class="equipe__info">
+              <h4>Mateus Anselmo Rodrigues do Nascimento</h4>
+              <p>Desenvolvimento Web</p>
+              <p>Responsável pela criação e desenvolvimento do site, transformando as ideias do projeto em uma experiência digital funcional, intuitiva e visualmente agradável.</p>
+              
+              <svg class="equipe__folha" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C9 4 4 10 4 16c0 1.5.4 2.8 1 4 1.200-5 5-9 11-11-4.500 3-8 7-9 12 1 .5 2 .8 3 .8 6 0 10-6 10-17.800z"/></svg>
+            </div>
           </article>
 
-           <article class="member">
-            <div class="member__photo"><img src="assets/img/Integrantes/JamissonIT4.jpeg" alt="Foto de Jamisson"></div>
-            <h4 class="member__name">Jamisson Silva</h4>
-            <p class="member__role">Design</p>
-            <p class="member__bio">Descrição curta sobre a pessoa e o que ela fez no evento.</p>
+          <article class="equipe__card">
+            <div class="equipe__foto"><img src="assets/img/Integrantes/JamissonIT4.jpeg" alt="Foto de Jamisson Silva" loading="lazy"></div>
+            <div class="equipe__info">
+              <h4>Jamisson Silva</h4>
+              <p>Design</p>
+              <p>Responsável pela identidade visual e pelos elementos gráficos do projeto, contribuindo para uma apresentação criativa, harmoniosa e alinhada à temática do festival.</p>
+              <svg class="equipe__folha" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C9 4 4 10 4 16c0 1.5.4 2.8 1 4 1.200-5 5-9 11-11-4.500 3-8 7-9 12 1 .5 2 .8 3 .8 6 0 10-6 10-17.800z"/></svg>
+            </div>
           </article>
 
-           <article class="member">
-            <div class="member__photo"><img src="assets/img/Integrantes/JoaoIT5.jpeg" alt="Foto de João"></div>
-            <h4 class="member__name">João Vitor</h4>
-            <p class="member__role">Função</p>
-            <p class="member__bio">Descrição curta sobre a pessoa e o que ela fez no evento.</p>
+          <article class="equipe__card">
+            <div class="equipe__foto"><img src="assets/img/Integrantes/JoaoIT5.jpeg" alt="Foto de João Vitor" loading="lazy"></div>
+            <div class="equipe__info">
+              <h4>João Vitor</h4>
+              <p>Função</p>
+              <svg class="equipe__folha" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C9 4 4 10 4 16c0 1.5.4 2.8 1 4 1.200-5 5-9 11-11-4.500 3-8 7-9 12 1 .5 2 .8 3 .8 6 0 10-6 10-17.800z"/></svg>
+            </div>
           </article>
 
         </div>
+
+        <!-- FAIXA FINAL -->
+        <div class="sobre__faixa">
+          <p class="sobre__script">Juntos, mostramos o Festival da Mandioca ainda maior!</p>
+          <p class="sobre__agradece">Agradecemos a todos que fazem parte dessa história: público, parceiros e nossa equipe. É com vocês que o Festival da Mandioca continua crescendo!</p>
+        </div>
+
       </div>
     </section>
 
@@ -584,7 +603,7 @@
               <li><a href="#lgpd-dados">Quais dados são coletados e para que servem</a></li>
               <li><a href="#lgpd-imagem">Direitos de imagem e acervo documental</a></li>
               <li><a href="#lgpd-armazenamento">Compartilhamento e armazenamento</a></li>
-              <li><a href="#lgpd-terceiros">Serviços de terceiros (Google e YouTube)</a></li>
+              <li><a href="#lgpd-terceiros">Serviços de terceiros (Google)</a></li>
               <li><a href="#lgpd-direitos">Direitos do titular (Art. 18 da LGPD)</a></li>
               <li><a href="#lgpd-atendimento">Canal de atendimento</a></li>
             </ol>
@@ -617,12 +636,11 @@
             </section>
 
             <section class="lgpd__bloco" id="lgpd-terceiros">
-              <h3>Serviços de Terceiros (Google e YouTube)</h3>
+              <h3>Serviços de Terceiros (Google)</h3>
               <p>Para funcionar, o portal utiliza alguns serviços externos que, ao serem carregados, podem receber dados técnicos do seu navegador, como endereço IP, tipo de dispositivo e página de origem:</p>
               <ul>
                 <li><strong>Google Fonts:</strong> carrega as fontes de texto do site ao abrir qualquer página.</li>
                 <li><strong>Google Maps:</strong> o mapa da seção Praça é carregado quando você se aproxima dessa seção, e o mapa da etapa Local, na História, só é carregado quando você clica em “Ver localização”.</li>
-                <li><strong>YouTube (modo de privacidade ampliada):</strong> o vídeo da seção Praça só é carregado quando você clica em reproduzir.</li>
               </ul>
               <p>O portal não instala ferramentas próprias de publicidade ou de rastreamento de visitantes. Os serviços acima são regidos pelas respectivas políticas de privacidade do Google.</p>
             </section>

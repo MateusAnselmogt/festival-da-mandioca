@@ -572,3 +572,112 @@ a { color: inherit; text-decoration: none; }
   object-fit: cover;
   border-radius: 12px;
 }
+
+/* ===== MENU (cápsula flutuante) + RODAPÉ + detalhe do Sobre =====
+   Carregado depois dos outros CSS, então estas regras têm prioridade.
+   Ajuste cores/tamanhos nas variáveis abaixo. */
+:root {
+  --menu-fundo: rgba(var(--overlay-rgb), 0.55);        /* fundo da cápsula no topo */
+  --menu-fundo-rolado: rgba(var(--overlay-rgb), 0.88); /* fundo da cápsula ao rolar */
+  --menu-borda: rgba(185, 212, 166, 0.22);
+}
+
+/* barra de fundo some; quem tem fundo agora é a cápsula do menu */
+.topbar,
+.topbar.is-scrolled {
+  background: transparent;
+  border-bottom: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  pointer-events: none;            /* só a cápsula recebe clique */
+}
+.menu { pointer-events: auto; }
+
+.menu {
+  justify-self: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border: 1px solid var(--menu-borda);
+  border-radius: 999px;
+  background: var(--menu-fundo);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  transition: background-color .3s, box-shadow .3s;
+}
+.topbar.is-scrolled .menu { background: var(--menu-fundo-rolado); }
+
+.menu .pill {
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color .2s, color .2s;
+}
+.menu .pill:hover,
+.menu .pill:focus-visible { background: rgba(185, 212, 166, 0.16); }
+.menu .pill.is-active { background: var(--cor-destaque); color: var(--cor-fundo); }
+.menu .logo { margin-right: 6px; }
+
+@media (max-width: 1000px) {
+  .menu { justify-self: stretch; padding: 5px 8px; }
+  .menu .pill { padding: 8px 13px; font-size: 0.9rem; }
+}
+
+/* ===== Sobre: linha "Alunos do IFS" ===== */
+.sobre__ifs {
+  margin: 0 0 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cor-texto);
+  opacity: 0.8;
+}
+
+/* ===== RODAPÉ ===== */
+.rodape {
+  background: var(--cor-fundo-escuro);
+  border-top: 1px solid rgba(185, 212, 166, 0.18);
+  padding: 56px var(--espaco) 24px;
+  color: var(--cor-texto);
+}
+.rodape__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 40px;
+}
+.rodape__col h3 {
+  margin: 0 0 16px;
+  font-family: var(--fonte-titulo);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cor-destaque);
+}
+.rodape__col p { margin: 0; line-height: 1.7; max-width: 38ch; opacity: 0.9; }
+.rodape__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.rodape__col a {
+  display: inline-flex; align-items: center; gap: 10px;
+  opacity: 0.9; transition: color .2s, opacity .2s;
+}
+.rodape__col a:hover { color: var(--cor-destaque); opacity: 1; }
+.rodape__copy {
+  max-width: 1100px;
+  margin: 40px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(185, 212, 166, 0.15);
+  text-align: center;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+@media (max-width: 800px) {
+  .rodape__inner { grid-template-columns: 1fr; gap: 28px; }
+}
+/* o aviso de cookies é fixo embaixo: dá folga no fim do rodapé */
+.rodape { padding-bottom: 96px; }

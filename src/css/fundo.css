@@ -2,7 +2,7 @@
    Troque a foto em --fundo-foto. Escureça/clareie em --fundo-escuro (0 = foto pura, 1 = preto).
    O Hero (topo) e a LGPD (fim) têm fundo próprio e não mostram esta foto. */
 :root {
-  --fundo-foto: url("../../assets/img/home/Fundo.png");
+  --fundo-foto: url("../../assets/img/home/fundo.png");
   --fundo-escuro: 0.84;
   --fundo-desfoque: 2px;        /* a foto é pequena: um leve desfoque disfarça a pixelização */
 }

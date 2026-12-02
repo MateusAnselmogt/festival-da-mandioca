@@ -6,15 +6,16 @@
    ========================================================= */
 :root {
   /* Paleta: troque aqui para testar outras cores */
-  --cor-destaque: #b9d4a6;          /* verde-sálvia: títulos, botões, caminho */
-  --cor-destaque-escura: #9cbb88;
+  --cor-destaque: #3dff85;          /* VERDE NEON: títulos, botões, caminho (troque aqui e em --destaque-rgb) */
+  --destaque-rgb: 61, 255, 133;     /* mesma cor em RGB, usada nos brilhos e bordas */
+  --cor-destaque-escura: #22d96a;
   --cor-sobre-destaque: #0b110d;    /* texto sobre fundo verde-sálvia */
   --cor-texto: #f4efe3;             /* creme (cor da mandioca) */
   --cor-fundo: #0e1510;
   --cor-fundo-alt: #131c16;
   --cor-fundo-escuro: #090e0b;
-  --cor-pill: rgba(185, 212, 166, 0.14);
-  --cor-borda: rgba(185, 212, 166, 0.45);
+  --cor-pill: rgba(var(--destaque-rgb), 0.14);
+  --cor-borda: rgba(var(--destaque-rgb), 0.45);
 
   /* Escurecimento sobre a foto/vídeo */
   --overlay-rgb: 8, 13, 10;
@@ -29,7 +30,7 @@
 .hero__media { background: linear-gradient(135deg, #0b1410, #1d3324 55%, #3c5a3f); }
 
 /* Barra do topo ao rolar */
-.topbar.is-scrolled { border-bottom-color: rgba(185, 212, 166, 0.2); }
+.topbar.is-scrolled { border-bottom-color: rgba(var(--destaque-rgb), 0.2); }
 
 /* ---------- Títulos ---------- */
 .hero__title {
@@ -100,9 +101,3 @@
 
 /* ---------- Fundo extra usado pela Linha do Tempo ---------- */
 .section--deep { background: var(--cor-fundo-escuro); }
-
-/* ---------- Celular ---------- */
-@media (max-width: 480px) {
-  .hero__title { font-size: clamp(2.6rem, 13vw, 3.4rem); }
-  .hero { padding-left: 24px; padding-right: 24px; }
-}

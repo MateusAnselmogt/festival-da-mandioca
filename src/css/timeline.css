@@ -35,7 +35,7 @@
 .timeline__trail {                          /* parte já percorrida: linha acesa */
   stroke: var(--cor-destaque);
   stroke-width: 3;
-  filter: drop-shadow(0 0 6px rgba(185, 212, 166, 0.55));
+  filter: drop-shadow(0 0 6px rgba(var(--destaque-rgb), 0.55));
 }
 
 /* ---- Luz que anda pelo caminho ---- */
@@ -50,9 +50,9 @@
   border-radius: 50%;
   background: radial-gradient(circle, #ffffff 0%, #eef8e6 35%, var(--cor-destaque) 75%);
   box-shadow:
-    0 0 10px 3px rgba(185, 212, 166, 0.9),     /* brilho perto */
-    0 0 28px 10px rgba(185, 212, 166, 0.45),   /* brilho médio */
-    0 0 64px 24px rgba(185, 212, 166, 0.18);   /* halo grande */
+    0 0 10px 3px rgba(var(--destaque-rgb), 0.9),     /* brilho perto */
+    0 0 28px 10px rgba(var(--destaque-rgb), 0.45),   /* brilho médio */
+    0 0 64px 24px rgba(var(--destaque-rgb), 0.18);   /* halo grande */
   opacity: 0;                               /* só aparece quando o JS posiciona */
   will-change: transform;
 }
@@ -116,7 +116,7 @@
 .timeline__item.is-reached .timeline__dot {
   background: var(--cor-destaque);
   border-color: var(--cor-destaque);
-  box-shadow: 0 0 0 6px rgba(185, 212, 166, 0.18), 0 0 18px rgba(185, 212, 166, 0.6);
+  box-shadow: 0 0 0 6px rgba(var(--destaque-rgb), 0.18), 0 0 18px rgba(var(--destaque-rgb), 0.6);
   transform: scale(1.1);
 }
 
@@ -172,8 +172,8 @@
 /* Marco de "pausa": cartão tracejado e etiqueta */
 .timeline__item--pausa .timeline__card {
   border-style: dashed;
-  border-color: rgba(185, 212, 166, 0.4);
-  background: rgba(185, 212, 166, 0.06);
+  border-color: rgba(var(--destaque-rgb), 0.4);
+  background: rgba(var(--destaque-rgb), 0.06);
 }
 .timeline__tag {
   display: inline-block;
@@ -197,7 +197,7 @@
 .timeline.is-ready .timeline__item.is-reached .timeline__card {
   opacity: 1;
   transform: none;
-  border-color: rgba(185, 212, 166, 0.35);
+  border-color: rgba(var(--destaque-rgb), 0.35);
 }
 .timeline.is-static .timeline__card {
   opacity: 1;
@@ -228,15 +228,4 @@
 }
 @media (max-width: 420px) {
   .timeline__card { grid-template-columns: 1fr; }
-}
-
-.timeline__cta {
-  display: flex;
-  justify-content: center;
-  margin-top: 72px;
-}
-.timeline__cta .btn-solid {
-  padding: 16px 44px;
-  font-family: var(--fonte-texto);   /* <button> não herda a fonte sozinho */
-  cursor: pointer;
 }

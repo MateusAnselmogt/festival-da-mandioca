@@ -6,7 +6,7 @@
 
 .section--feira {
   /* --feira-fundo: foto opcional de fundo, ex.: url(../assets/img/fundo-feira.jpg) */
-  --feira-largura-foto: min(640px, 70vw);   /* largura da foto central */
+  --feira-largura-foto: min(980px, 78vw);   /* largura da foto central */
   --feira-proporcao: 16 / 10;               /* formato de TODAS as fotos (ex.: 16 / 10, 1 / 1) */
   --feira-enquadramento: center;           /* parte da foto que fica visível (ex.: center top) */
   --feira-respiro: 18px;                   /* espaço entre as fotos */
@@ -18,13 +18,21 @@
   background-size: cover;
   background-position: center;
   overflow: hidden;
+  /* compacta a seção para caber numa tela só */
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;      /* centraliza na tela */
+  padding-top: calc(var(--altura-menu) + 28px);
+  padding-bottom: 40px;
 }
+.section--feira .section__title { margin-bottom: 8px; font-size: clamp(2rem, 4vw, 3rem); }
 
-.feira__head { text-align: center; margin-bottom: 40px; }
+.feira__head { text-align: center; margin-bottom: 8px; }
 .feira__sub { max-width: 60ch; margin: 0 auto; font-size: 1.1rem; line-height: 1.7; opacity: 0.9; }
 .feira__divisor {
   display: flex; align-items: center; justify-content: center; gap: 16px;
-  max-width: 520px; margin: 22px auto 0; color: var(--cor-destaque);
+  max-width: 520px; margin: 10px auto 0; color: var(--cor-destaque);
 }
 .feira__divisor::before,
 .feira__divisor::after { content: ""; flex: 1; height: 1px; background: var(--cor-borda); }
@@ -36,7 +44,7 @@
   position: relative;
   display: flex;
   gap: var(--feira-respiro);
-  padding: 24px calc(50% - var(--feira-largura-foto) / 2);   /* deixa a 1ª e a última poderem ficar no centro */
+  padding: 16px calc(50% - var(--feira-largura-foto) / 2);   /* deixa a 1ª e a última poderem ficar no centro */
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
@@ -47,7 +55,7 @@
 .feira__slide {
   position: relative;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   flex: 0 0 var(--feira-largura-foto);
   margin: 0;
   overflow: hidden;
@@ -62,11 +70,12 @@
 .feira__slide.is-active {
   transform: none;
   opacity: 1;
-  box-shadow: 0 0 0 2px rgba(185, 212, 166, 0.35), 0 24px 60px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 0 2px rgba(var(--destaque-rgb), 0.35), 0 24px 60px rgba(0, 0, 0, 0.5);
 }
 
 /* a foto preenche a caixa sem esticar, seja qual for o tamanho original */
-.feira__media { position: relative; aspect-ratio: var(--feira-proporcao); }
+/* desktop: foto à esquerda (--feira-foto-pct da largura do card) e texto à direita */
+.feira__media { position: relative; flex: 0 0 var(--feira-foto-pct, 42%); min-height: 280px; }
 .feira__media img,
 .feira__media .placeholder {
   position: absolute; inset: 0;
@@ -86,11 +95,11 @@
 .feira img { max-width: 100%; }
 
 /* Texto do card (fica embaixo da foto): título, descrição, legenda da foto e fonte */
-.feira__legenda { padding: 20px 24px 24px; text-align: left; }
-.feira__titulo { margin: 0 0 10px; font-family: var(--fonte-titulo); font-size: clamp(1.4rem, 2.2vw, 1.8rem); font-weight: 600; line-height: 1.15; color: var(--cor-destaque); }
-.feira__desc { margin: 0 0 14px; font-size: 0.98rem; line-height: 1.65; opacity: 0.92; }
-.feira__foto { margin: 0; padding-top: 12px; font-size: 0.85rem; font-style: italic; line-height: 1.5; opacity: 0.75; border-top: 1px solid rgba(244, 239, 227, 0.14); }
-.feira__fonte { margin: 4px 0 0; font-size: 0.8rem; letter-spacing: 0.03em; color: var(--cor-destaque); opacity: 0.9; }
+.feira__legenda { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: 22px 28px; text-align: left; }
+.feira__titulo { margin: 0 0 8px; font-family: var(--fonte-titulo); font-size: clamp(1.3rem, 2vw, 1.65rem); font-weight: 600; line-height: 1.15; color: var(--cor-destaque); }
+.feira__desc { margin: 0 0 12px; font-size: 0.92rem; line-height: 1.6; opacity: 0.92; }
+.feira__foto { margin: 0; padding-top: 10px; font-size: 0.8rem; font-style: italic; line-height: 1.5; opacity: 0.75; border-top: 1px solid rgba(244, 239, 227, 0.14); }
+.feira__fonte { margin: 3px 0 0; font-size: 0.76rem; letter-spacing: 0.03em; color: var(--cor-destaque); opacity: 0.9; }
 
 /* Setas */
 .feira__btn {
@@ -117,7 +126,7 @@
 .feira__btn--prev::before { transform: translateX(2px) rotate(-135deg); }
 
 /* Bolinhas (criadas pelo JS) */
-.feira__dots { display: flex; justify-content: center; gap: 12px; margin-top: 18px; }
+.feira__dots { display: flex; justify-content: center; gap: 12px; margin-top: 8px; }
 .feira__dot {
   width: 12px; height: 12px; padding: 0;
   background: none; border: 2px solid var(--cor-destaque); border-radius: 50%;
@@ -127,11 +136,11 @@
 
 .feira__cta {
   display: flex; align-items: center; justify-content: center; gap: 24px;
-  margin-top: 34px;
+  margin-top: 16px;
 }
 .feira__cta::before,
 .feira__cta::after { content: ""; flex: 0 1 200px; height: 1px; background: var(--cor-borda); }
-.feira__cta .btn-outline { padding: 14px 32px; font-family: var(--fonte-texto); cursor: pointer; }
+.feira__cta .btn-outline { flex: none; white-space: nowrap; padding: 12px 30px; font-family: var(--fonte-texto); cursor: pointer; }
 
 /* ---------- Janela "Ver galeria" ---------- */
 body:has(.feira-modal[open]) { overflow: hidden; }
@@ -257,8 +266,14 @@ body:has(.feira-modal[open]) { overflow: hidden; }
 
 /* ---------- Celular ---------- */
 @media (max-width: 720px) {
-  .section--feira { --feira-largura-foto: 80vw; --feira-respiro: 12px; }
-  .feira__btn { width: 42px; height: 42px; }
+  .section--feira { --feira-largura-foto: 84vw; --feira-respiro: 12px; padding-top: calc(var(--altura-menu) + 12px); }
+  /* celular: foto em cima, texto embaixo; descrição limitada a 6 linhas (o texto inteiro aparece ao ampliar) */
+  .feira__slide { flex-direction: column; }
+  .feira__media { flex: none; min-height: 0; aspect-ratio: 16 / 9; }
+  .feira__legenda { padding: 16px 18px 18px; }
+  .feira__desc { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+  .feira__desc { display: -webkit-box; -webkit-line-clamp: 6; line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+  .feira__btn { width: 38px; height: 38px; top: 108px; }   /* setas em cima da foto, não do texto */
   .feira-modal { width: 100vw; height: 100vh; max-height: 100vh; border-radius: 0; }
   .viewer__stage { padding: 56px 8px 8px; }
   .viewer__img { inset: 56px 8px 8px; width: calc(100% - 16px); height: calc(100% - 64px); }

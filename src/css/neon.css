@@ -1,0 +1,25 @@
+/* ===== BRILHO NEON =====
+   A cor neon em si está em css/tema.css (--cor-destaque e --destaque-rgb).
+   Aqui ficam só os brilhos. Para suavizar, diminua o 0.x das sombras; para tirar, apague este arquivo
+   (e a linha <link> dele no index.html). */
+:root { --neon-brilho: 0 0 18px rgba(var(--destaque-rgb), 0.35); }
+
+.section__title,
+.hero__title em,
+.sobre__titulo,
+.sobre__script,
+.history__card .panel__title,
+.timeline__heading { text-shadow: var(--neon-brilho); }
+
+.menu .pill.is-active { box-shadow: 0 0 16px rgba(var(--destaque-rgb), 0.55); }
+.btn-solid { box-shadow: 0 0 18px rgba(var(--destaque-rgb), 0.35); }
+.btn-solid:hover { box-shadow: 0 0 28px rgba(var(--destaque-rgb), 0.6); }
+.btn-outline { box-shadow: 0 0 12px rgba(var(--destaque-rgb), 0.18); }
+.btn-outline:hover { box-shadow: 0 0 22px rgba(var(--destaque-rgb), 0.45); }
+
+.equipe__card:hover, .praca__card:hover, .praca__local:hover {
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35), 0 0 22px rgba(var(--destaque-rgb), 0.22);
+}
+.sobre__folha { border-color: rgba(var(--destaque-rgb), 0.5); }
+.rodape__col h3 { text-shadow: var(--neon-brilho); }
+.feira__divisor { text-shadow: 0 0 14px rgba(var(--destaque-rgb), 0.8); }

@@ -57,7 +57,7 @@
   transition: background 0.4s;
 }
 .step:focus-visible { outline: 2px solid var(--cor-destaque); outline-offset: 4px; }
-.step.is-active { background: linear-gradient(90deg, rgba(185, 212, 166, 0.14), transparent 85%); }
+.step.is-active { background: linear-gradient(90deg, rgba(var(--destaque-rgb), 0.14), transparent 85%); }
 
 /* círculo com a foto (ou o número, enquanto não há foto) */
 .step__thumb {
@@ -83,7 +83,7 @@
 .step:hover .step__thumb { border-color: var(--cor-destaque); }
 .step.is-active .step__thumb {
   border-color: var(--cor-destaque);
-  box-shadow: 0 0 0 5px rgba(185, 212, 166, 0.18), 0 0 28px rgba(185, 212, 166, 0.45);
+  box-shadow: 0 0 0 5px rgba(var(--destaque-rgb), 0.18), 0 0 28px rgba(var(--destaque-rgb), 0.45);
   transform: scale(1.08);
 }
 

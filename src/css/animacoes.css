@@ -35,11 +35,11 @@ html:not(.js-rv) .section__title::after { transform: scaleX(1); }
 }
 .praca__card::before, .praca__local::before {
   content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(120deg, transparent 30%, rgba(185,212,166,.12) 50%, transparent 70%);
+  background: linear-gradient(120deg, transparent 30%, rgba(var(--destaque-rgb),.12) 50%, transparent 70%);
   transform: translateX(-120%); transition: transform .8s ease;
 }
 .praca__card:hover, .praca__local:hover {
-  transform: translateY(-5px); border-color: rgba(185,212,166,.5); box-shadow: 0 18px 36px rgba(0,0,0,.35);
+  transform: translateY(-5px); border-color: rgba(var(--destaque-rgb),.5); box-shadow: 0 18px 36px rgba(0,0,0,.35);
 }
 .praca__card:hover::before, .praca__local:hover::before { transform: translateX(120%); }
 

@@ -3,6 +3,21 @@
   var sec = document.getElementById('quem-somos');
   if (!sec) return;
 
+
+  /* Troca suave do fundo: a foto do Sobre Nós (camada .fundo-site--sobre) aparece com fade
+     enquanto o Sobre Nós ou a LGPD estão no meio da tela, e some quando se volta às outras seções. */
+  var camada = document.querySelector('.fundo-site--sobre');
+  var lgpd = document.getElementById('lgpd');
+  if (camada && 'IntersectionObserver' in window) {
+    var dentro = new Set();
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.isIntersecting ? dentro.add(e.target) : dentro.delete(e.target); });
+      camada.classList.toggle('is-on', dentro.size > 0);
+    }, { rootMargin: '-30% 0px -30% 0px' });
+    io.observe(sec);
+    if (lgpd) io.observe(lgpd);
+  }
+
   var parado = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* parallax leve das folhas com o mouse (só em telas com mouse) */

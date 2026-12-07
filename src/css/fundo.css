@@ -1,10 +1,15 @@
-/* ===== FOTO DE FUNDO FIXA (da Linha do Tempo até o Sobre Nós) =====
-   Troque a foto em --fundo-foto. Escureça/clareie em --fundo-escuro (0 = foto pura, 1 = preto).
-   O Hero (topo) e a LGPD (fim) têm fundo próprio e não mostram esta foto. */
+/* ===== FUNDOS COM FOTO =====
+   1) Fundo geral (fundo.png): fixo e escurecido, aparece da Linha do Tempo até O Palco.
+   2) Fundo do Sobre Nós (ifs.jpg): entra com um fade suave quando a seção chega (js/sobre.js).
+   3) LGPD: sem foto (fundo liso), com uma descida suave a partir do Sobre Nós.
+   Troque as fotos em --fundo-foto e --fundo-foto-sobre.
+   Escureça/clareie em --fundo-escuro (0 = foto pura, 1 = preto). */
 :root {
   --fundo-foto: url("../../assets/img/home/fundo.png");
+  --fundo-foto-sobre: url("../../assets/img/home/ifs.jpg");
   --fundo-escuro: 0.84;
   --fundo-desfoque: 2px;        /* a foto é pequena: um leve desfoque disfarça a pixelização */
+  --fundo-troca: 1.2s;          /* duração do fade entre uma foto e outra */
 }
 
 .fundo-site {
@@ -14,6 +19,13 @@
   filter: blur(var(--fundo-desfoque)) saturate(0.85);
   pointer-events: none;
 }
+/* segunda camada: foto do Sobre Nós, por cima da primeira, aparece/some com fade */
+.fundo-site--sobre {
+  background-image: var(--fundo-foto-sobre);
+  opacity: 0;
+  transition: opacity var(--fundo-troca) ease;
+}
+.fundo-site--sobre.is-on { opacity: 1; }
 
 /* Seções ficam translucidas e deixam a foto aparecer por trás */
 #linha-do-tempo,
@@ -25,3 +37,12 @@
 }
 /* leve variação de tom entre as seções, para continuarem distintas */
 #historia, #praca { background: rgba(var(--overlay-rgb), calc(var(--fundo-escuro) + 0.06)); }
+
+/* LGPD: fundo liso. O topo começa igual ao Sobre Nós e vai escurecendo até a cor lisa (transição suave) */
+#lgpd {
+  background: linear-gradient(to bottom, rgba(var(--overlay-rgb), var(--fundo-escuro)) 0, var(--cor-fundo) 220px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fundo-site--sobre { transition: none; }
+}

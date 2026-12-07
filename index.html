@@ -23,8 +23,9 @@
 </head>
 <body>
 
-  <!-- Foto de fundo fixa (escurecida), aparece da Linha do Tempo até o Sobre Nós. Veja css/fundo.css -->
+  <!-- Fotos de fundo fixas (escurecidas). Veja src/css/fundo.css: a 1ª vale da Linha do Tempo até O Palco; a 2ª entra no Sobre Nós. -->
   <div class="fundo-site" aria-hidden="true"></div>
+  <div class="fundo-site fundo-site--sobre" aria-hidden="true"></div>
 
   <!-- ===================== MENU ===================== -->
   <!-- Cada href="#algo" leva até a <section id="algo"> correspondente.
@@ -273,7 +274,7 @@
           <div class="panel__actions">
             <button class="btn-solid" type="button" data-abrir-mapa
                     data-mapa-busca="Praça do Tanque Grande, Av. Sindicalista Antônio Francisco da Rocha, 400, Centro, Lagarto - SE">Ver localização</button>
-            <button class="btn-outline" type="button" data-proximo>Próximo tópico <span aria-hidden="true"></span></button>
+            <button class="btn-outline" type="button" data-proximo>Próximo tópico <span aria-hidden="true">›</span></button>
           </div>
         </article>
         <!-- ETAPA 4 -->
@@ -532,7 +533,7 @@
       <div class="section__inner">
 
         <!-- TOPO: título, texto e imagem da mandioca recortada em 3 folhas.
-             Foto das folhas: veja --sobre-foto em css/sobre.css (qualquer tamanho, ela se ajusta). -->
+             Foto das folhas: veja --sobre-foto em src/css/sobre.css; foto de fundo desta seção: src/css/fundo.css (qualquer tamanho, ela se ajusta). -->
         <div class="sobre__topo">
           <div class="sobre__texto">
             <svg class="sobre__orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C9 4 4 10 4 16c0 1.5.4 2.8 1 4 1.200-5 5-9 11-11-4.500 3-8 7-9 12 1 .5 2 .8 3 .8 6 0 10-6 10-17.800z"/></svg>

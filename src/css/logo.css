@@ -1,0 +1,64 @@
+/* ===== LOGO DO MENU (estilo neon + movimento) =====
+   Topo da página: só o desenho, num círculo com anel neon que gira.
+   Depois de rolar: o desenho fica num círculo menor e o nome aparece ao lado com brilho que passa.
+   Para desligar tudo: apague este arquivo e a linha <link> dele no index.html. */
+@property --logo-ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+:root {
+  --logo-fundo: #0b110d;          /* fundo do círculo atrás do desenho */
+  --logo-giro: 6s;                /* velocidade do anel (menor = mais rápido) */
+}
+
+@keyframes logo-gira   { to { --logo-ang: 360deg; } }
+@keyframes logo-pulsa  { 0%, 100% { box-shadow: 0 0 10px rgba(var(--destaque-rgb), .35), 0 0 0 rgba(var(--destaque-rgb), 0); }
+                         50%      { box-shadow: 0 0 22px rgba(var(--destaque-rgb), .65), 0 0 36px rgba(var(--destaque-rgb), .2); } }
+@keyframes logo-entra  { from { opacity: 0; transform: scale(.55) rotate(-25deg); } to { opacity: 1; transform: none; } }
+@keyframes logo-brilho { to { background-position: -200% 0; } }
+
+/* ---- Topo da página: círculo com anel neon ---- */
+.menu .logo {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--logo-fundo), var(--logo-fundo)) padding-box,
+    conic-gradient(from var(--logo-ang), var(--cor-destaque), rgba(var(--destaque-rgb), .1) 35%, var(--cor-destaque) 60%, rgba(var(--destaque-rgb), .1) 85%, var(--cor-destaque)) border-box;
+  animation: logo-gira var(--logo-giro) linear infinite, logo-pulsa 3.2s ease-in-out infinite, logo-entra .9s cubic-bezier(.2, 1.2, .3, 1) both;
+  transition: width .5s ease, height .5s ease, gap .5s ease, border-radius .5s ease, transform .35s cubic-bezier(.2, 1.4, .4, 1), padding .35s ease;
+}
+.menu .logo img { padding: 6px; transition: width .5s ease, height .5s ease, transform .5s ease, padding .4s ease; }
+.menu .logo:hover { transform: scale(1.1) rotate(-6deg); animation-duration: 1.8s, 3.2s, .9s; }
+.menu .logo:hover img { transform: scale(1.08); }
+
+/* ---- Depois de rolar: anel passa para o desenho, nome ao lado ---- */
+.topbar.is-scrolled .menu .logo {
+  background: none;
+  animation: none;
+  box-shadow: none;
+  border-color: transparent;
+}
+.topbar.is-scrolled .menu .logo img {
+  box-sizing: border-box;
+  padding: 3px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background:
+    linear-gradient(var(--logo-fundo), var(--logo-fundo)) padding-box,
+    conic-gradient(from var(--logo-ang), var(--cor-destaque), rgba(var(--destaque-rgb), .1) 35%, var(--cor-destaque) 60%, rgba(var(--destaque-rgb), .1) 85%, var(--cor-destaque)) border-box;
+  animation: logo-gira var(--logo-giro) linear infinite, logo-pulsa 3.2s ease-in-out infinite;
+}
+.topbar.is-scrolled .menu .logo:hover { transform: none; }
+.topbar.is-scrolled .menu .logo:hover img { transform: rotate(12deg) scale(1.1); animation-duration: 1.8s, 3.2s; }
+
+/* nome com degradê creme -> neon e brilho que passa */
+.menu .logo span {
+  background: linear-gradient(100deg, var(--cor-texto) 0%, var(--cor-texto) 35%, var(--cor-destaque) 50%, var(--cor-texto) 65%, var(--cor-texto) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  animation: logo-brilho 4.5s linear infinite;
+  text-shadow: none;
+  letter-spacing: .1em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu .logo, .menu .logo img, .menu .logo span { animation: none !important; transition: none !important; }
+}

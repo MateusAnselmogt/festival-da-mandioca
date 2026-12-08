@@ -1,7 +1,7 @@
 /* ===== SOBRE NÓS =====
    Para mudar: cores/medidas nas variáveis abaixo. Foto das folhas: assets/img/Sobre/mandioca.jpg */
 .sobre {
-  --sobre-foto: url("../../assets/img/local/festa1.jpeg");
+  --sobre-foto: url("../../assets/img/home/ifs.jpg");
   --sobre-folha-raio: 0 100% 0 100%;     /* formato de folha */
   --sobre-card-fundo: rgba(255,255,255,.05);
 }

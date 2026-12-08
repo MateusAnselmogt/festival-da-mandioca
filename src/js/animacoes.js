@@ -15,6 +15,8 @@
     // praça / palco
     '.praca__foto', '.praca__texto', '.praca__feira-texto', 'h3.praca__linha',
     '.praca__card', '.praca__local',
+    // gestão
+    '.gestao__sub', '.gestao__fonte', '.gestao__item',
     // sobre nós
     '.sobre__texto', '.sobre__folhas', '.sobre__equipe-titulo', '.sobre__equipe-sub', '.equipe__card', '.sobre__faixa',
     // lgpd e rodapé

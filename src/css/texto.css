@@ -1,0 +1,42 @@
+/* =========================================================
+   TEXTOS JUSTIFICADOS
+   Todos os parágrafos longos do site ficam justificados, com hifenização
+   automática (evita buracos entre as palavras). Títulos, legendas, créditos
+   e textos curtos continuam centralizados. Para desligar um: apague o seletor.
+   Carregue por último.
+   ========================================================= */
+.hero__text,
+.timeline__text,
+.panel__text,
+.feira__desc,
+.viewer__desc,
+.praca__texto p,
+.praca__feira-texto p,
+.praca__card p:not(.praca__credito),
+.sobre__texto p:not(.sobre__ifs):not(.sobre__sub),
+.equipe__bio,
+.sobre__agradece,
+.gestao__corpo p:not(.gestao__ref),
+.lgpd__bloco p,
+.lgpd__bloco li,
+.cookie__texto,
+.rodape__col p {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+/* textos centralizados no layout (hero) mantêm a caixa centralizada, só o texto é justificado */
+.hero__text { margin-left: auto; margin-right: auto; }
+
+/* leitura mais confortável nos blocos longos */
+.panel__text, .praca__texto p, .praca__feira-texto p, .lgpd__bloco p, .lgpd__bloco li, .sobre__texto p:not(.sobre__ifs):not(.sobre__sub) { line-height: 1.85; }
+.lgpd__bloco li { margin-bottom: 8px; }
+
+/* última linha sempre alinhada à esquerda (padrão do justificado), exceto em textos de uma linha só */
+@media (max-width: 560px) {
+  /* em telas estreitas o justificado abre buracos: usa só nos parágrafos maiores */
+  .equipe__bio, .rodape__col p, .cookie__texto { text-align: left; hyphens: manual; }
+}

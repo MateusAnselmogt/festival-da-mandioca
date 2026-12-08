@@ -32,11 +32,12 @@
 #historia,
 #galeria,
 #praca,
+#gestao,
 #quem-somos {
   background: rgba(var(--overlay-rgb), var(--fundo-escuro));
 }
 /* leve variação de tom entre as seções, para continuarem distintas */
-#historia, #praca { background: rgba(var(--overlay-rgb), calc(var(--fundo-escuro) + 0.06)); }
+#historia, #praca, #gestao { background: rgba(var(--overlay-rgb), calc(var(--fundo-escuro) + 0.06)); }
 
 /* LGPD: fundo liso. O topo começa igual ao Sobre Nós e vai escurecendo até a cor lisa (transição suave) */
 #lgpd {
